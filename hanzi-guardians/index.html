@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汉字守卫战 · 六年级华文</title>
+<style>
+:root{--ink:#24382f;--paper:#f7ebcd;--pine:#1f473b;--rust:#963e30;--fiber:repeating-linear-gradient(104deg,#3524130a 0 1px,transparent 1px 6px)}
+*{box-sizing:border-box}body{margin:0;background:var(--fiber),#e9ddbc;color:var(--ink);font:17px/1.5 "PingFang SC","Microsoft YaHei",sans-serif}main{width:min(1130px,calc(100% - 28px));margin:22px auto}h1,h2,p{margin:0}h1,h2{font-family:"Songti SC",serif}h1{font-size:clamp(2.4rem,7vw,4.1rem);line-height:1.2}header p{font-size:.82rem;color:#77432e;font-weight:800;letter-spacing:.12em}header{margin-bottom:15px}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #18727b;outline-offset:3px}[hidden]{display:none!important}
+.layout{display:grid;grid-template-columns:1.1fr 1fr;gap:13px;margin-top:14px}.field,.sheet{border:1px solid #8b7c5a;box-shadow:2px 4px #aa9368,6px 9px 16px #694b2935;border-radius:4px;min-width:0}.field{position:relative;isolation:isolate;min-height:370px;overflow:hidden;background:var(--fiber),#b4c3a4;padding:17px 19px;display:flex;flex-direction:column}.field:before,.field:after{content:"";position:absolute;inset:0;z-index:-1;background:var(--fiber),#69846a;clip-path:polygon(0 54%,19% 42%,38% 59%,61% 31%,78% 46%,100% 36%,100% 100%,0 100%)}.field:after{background:var(--fiber),#325c49;clip-path:polygon(0 83%,28% 69%,53% 81%,73% 67%,100% 77%,100% 100%,0 100%)}.field[data-boss="1"]{background-color:#9bbdb2}.field[data-boss="2"]{background-color:#cdb1a0}.enemy-head{display:flex;justify-content:space-between;gap:10px;font-weight:850}.hp{width:100%;height:11px;margin-top:8px;appearance:none;border:0;background:#eee3bd}.hp::-webkit-progress-bar{background:#eee3bd}.hp::-webkit-progress-value{background:#a74737;transition:width .3s}.hp::-moz-progress-bar{background:#a74737}.progress-label{background:#f2dfb2;padding:2px 8px;border:1px solid #9c8462}.battle-art{position:relative;flex:1;display:grid;place-items:center;min-height:260px}.monster{--body:#b76846;--shade:#7e402e;--light:#d98d5f;position:relative;display:grid;place-items:center;width:175px;aspect-ratio:1;filter:drop-shadow(10px 12px 2px #28483970);transform-origin:50% 100%;animation:emerge .72s both}.field[data-boss="1"] .monster{--body:#507b78;--shade:#2f5352;--light:#91ada2}.field[data-boss="2"] .monster{--body:#8b554b;--shade:#593535;--light:#c78970}.monster:before{content:"";position:absolute;inset:0;background:var(--fiber),var(--shade);clip-path:polygon(6% 18%,25% 26%,35% 10%,51% 21%,64% 9%,75% 27%,94% 16%,88% 43%,99% 66%,81% 83%,71% 100%,58% 85%,42% 85%,27% 100%,18% 81%,1% 65%,12% 43%)}.monster:after{content:"";position:absolute;inset:7% 8% 14%;background:var(--fiber),var(--body);clip-path:polygon(0 47%,16% 20%,33% 12%,50% 22%,65% 11%,86% 21%,100% 49%,83% 81%,52% 100%,17% 83%)}.face{z-index:1;position:relative;width:105px;height:41px;margin-top:-8px}.face:before,.face:after{content:"";position:absolute;top:2px;width:39px;height:21px;background:linear-gradient(95deg,#fff0cc 54%,#3d322d 55% 74%,#fff0cc 75%);border:2px solid var(--shade);transform:rotate(10deg);box-shadow:2px 4px var(--shade)}.face:after{right:0;transform:rotate(-10deg)}.mouth{position:absolute;z-index:2;width:34px;height:12px;top:59%;background:#522e2c;clip-path:polygon(0 0,100% 0,74% 100%,25% 100%)}.mark{position:absolute;z-index:2;bottom:17%;color:#fff1d0;font-size:.9rem;line-height:1.35;font-weight:900;background:var(--shade);padding:0 5px;transform:rotate(-5deg)}.monster.hit{animation:hit .54s both}.monster.down{animation:down .54s both}.attack{position:absolute;z-index:3;left:50%;top:44%;font-size:2rem;font-weight:950;padding:4px 12px;background:#ffe29a;color:#65330e;box-shadow:3px 4px #95683e;animation:fly .85s both}.sheet{background:var(--fiber),var(--paper);padding:clamp(16px,3vw,29px)}.sheet h2{font-size:1.8rem}.sheet p{margin:11px 0}.action{background:var(--fiber),var(--pine);color:#fff0ca;border:1px solid #113a30;box-shadow:1px 3px #133b30;padding:8px 13px;min-height:44px;border-radius:3px;font-weight:800}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}select{background:var(--paper);border:1px solid #8b805d;padding:6px}.scoreboard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.score{background:#f1e6c6;border:1px solid #ad9970;padding:5px 8px;text-align:center;font-weight:750}.score.active{background:#efd095;border-color:#995239}.prompt{font-size:clamp(1.11rem,2.3vw,1.42rem);font-weight:800}.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.option{min-height:48px;text-align:left;padding:7px 8px;background:var(--fiber),#eeddaf;color:var(--ink);border:1px solid #a58f64;box-shadow:1px 2px #ac946a;font-weight:750}.option:hover:not(:disabled){background-color:#f5cd7f}.option.good{background-color:#cddaab}.option.bad{background-color:#edc3aa}.feedback{padding:9px 11px;margin-top:12px;background:#e6dcb6;border-left:4px solid #587750}.feedback p{margin:3px 0}.feedback.wrong{border-color:var(--rust)}.arena-note{font-size:.83rem;color:#fff0cc;min-height:1.5em}footer{margin-top:16px;font-size:.85rem}footer a{color:#23483b}
+@keyframes emerge{0%{transform:perspective(600px) rotateX(-70deg)}35%{transform:perspective(600px) rotateX(9deg)}100%{transform:none}}@keyframes hit{25%{transform:translate(19px,-7px) rotate(11deg);filter:brightness(1.3)}65%{transform:translate(-4px,0) rotate(-4deg)}}@keyframes down{to{transform:perspective(600px) rotateX(72deg) translateY(18px);opacity:.45}}@keyframes fly{from{transform:translate(-20%,-5%) rotate(-10deg)}to{transform:translate(14%,-145%) rotate(8deg);opacity:0}}
+@media(max-width:740px){.layout{grid-template-columns:1fr}.field{min-height:235px}.battle-art{min-height:165px}.monster{width:120px}.face{transform:scale(.75)}.scoreboard{grid-template-columns:repeat(auto-fit,minmax(76px,1fr))}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.attack{display:none}}
+
+body{background:radial-gradient(ellipse at 74% 0%,#30574f,transparent 60%),var(--fiber),#18332f;color:#f7e8c5}
+main{margin-top:30px}header{position:relative;padding:0 4px 14px;border-bottom:1px solid #be9a5e70}header p{color:#e6be81}h1{color:#fff1cd;font-size:clamp(2.55rem,7vw,4.65rem);text-shadow:2px 3px #0f2823}
+.layout{gap:18px;grid-template-columns:1.2fr 1fr}.sheet{color:var(--ink)}
+.field{min-height:520px;background:#a0b58d;border-color:#c49b65;box-shadow:3px 5px #102d25,9px 13px 20px #142a25}
+.field:before,.field:after{display:none}.field[data-boss="1"]{background:#77a6ad}.field[data-boss="2"]{background:#bf846d}
+.landscape{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.enemy-head,.arena-note{align-self:stretch;padding:6px 10px;color:#fff0c8;background:#203d33ed;border:1px solid #bd9c6b;box-shadow:2px 3px #122e2655}
+.progress-label{background:#edd6a5;color:#542d25}.arena-note{min-height:0;text-align:center}
+.battle-art{min-height:300px}.monster{width:clamp(175px,24vw,265px);z-index:1;filter:drop-shadow(7px 15px 3px #213c32a1)}
+.monster:after{background:repeating-linear-gradient(120deg,transparent 0 25px,#4b292722 26px 28px,transparent 29px 42px),var(--fiber),var(--body)}
+.crests{position:absolute;z-index:0;inset:0;pointer-events:none}
+.crests:before,.crests:after{content:"";position:absolute;inset:5% 5% 39%;background:var(--fiber),var(--light);clip-path:polygon(3% 4%,34% 17%,50% 0,64% 21%,96% 0,90% 81%,76% 97%,26% 100%,10% 81%)}
+.crests:after{inset:auto 0 2%;height:28%;background:var(--shade);clip-path:polygon(0 77%,14% 15%,38% 0,55% 36%,73% 5%,100% 82%,91% 100%,11% 100%)}
+.field[data-boss="1"] .crests:before{inset:6% -31% 11%;background:#b9cab9;clip-path:polygon(0 13%,18% 18%,38% 55%,49% 44%,64% 56%,84% 13%,100% 4%,91% 78%,74% 64%,69% 97%,30% 94%,17% 71%,8% 81%)}
+.field[data-boss="1"] .monster:before{clip-path:polygon(16% 26%,27% 9%,53% 0,77% 12%,90% 30%,95% 60%,82% 86%,52% 100%,20% 86%,3% 61%)}
+.field[data-boss="2"] .crests:before{inset:-8% -24% 18%;background:#e5a25f;clip-path:polygon(0 16%,22% 32%,17% 2%,35% 18%,52% 8%,67% 16%,86% 0,80% 32%,100% 10%,90% 75%,74% 96%,24% 91%,8% 78%)}
+.field[data-boss="2"] .monster:after{clip-path:polygon(6% 38%,24% 18%,31% 5%,53% 16%,73% 3%,81% 24%,94% 40%,93% 69%,72% 91%,49% 100%,20% 85%,5% 65%)}
+.field[data-boss="2"] .mouth{width:62px;height:26px;background:#542520;clip-path:polygon(0 5%,21% 6%,28% 34%,42% 4%,60% 2%,69% 32%,81% 4%,100% 3%,77% 86%,50% 100%,23% 83%)}
+.score{color:#233c32;background:#dfd5b6}.score small{display:block;font-size:.69rem}.score.active{background:#f0ca7e}
+.powers{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}.power{background:#f4e2b6;border:1px solid #a58855;color:#52371f;min-height:38px;font-size:.89rem;padding:4px 10px;box-shadow:1px 2px #9c7c4b}.power:disabled{opacity:.6;cursor:default}.option.eliminated{opacity:.42;text-decoration:line-through}
+.combo{align-self:center;position:absolute;bottom:4px;left:0;z-index:2;background:#e4c48a;color:#4e3326;border:1px solid #6b4c35;padding:2px 9px;box-shadow:2px 3px #283f31;font-weight:800;font-size:.82rem}
+.effect-shard{position:absolute;z-index:4;left:50%;top:49%;width:var(--size);height:calc(var(--size)*.6);background:var(--color);clip-path:polygon(0 18%,85% 0,100% 83%,20% 100%);animation:shards .76s cubic-bezier(.2,.65,.35,1) both;pointer-events:none}
+@keyframes shards{to{transform:translate(var(--dx),var(--dy)) rotate(210deg);opacity:0}}footer a{color:#f3d495}
+@media(max-width:740px){main{margin-top:14px}.layout{grid-template-columns:1fr}.field{min-height:277px;padding:11px}.battle-art{min-height:188px}.monster{width:120px}.combo{bottom:-1px}}
+@media(prefers-reduced-motion:reduce){.effect-shard{display:none}}
+
+.guardian{position:absolute;z-index:2;left:6%;bottom:28px;width:clamp(88px,21%,136px);margin:0;transform-origin:50% 90%}
+.portrait{display:block;width:100%;aspect-ratio:1;background:#faf5e9 url("teacher-guardian.jpg") 0 0/200% 200% no-repeat;border:2px solid #c9965c;border-radius:49% 47% 19% 22% / 43% 43% 15% 15%;box-shadow:inset 1px 1px #fff5d8,3px 4px #503a2f,6px 9px 11px #182c265e}
+.guardian[data-pose="ready"] .portrait{background-position:100% 0}
+.guardian[data-pose="hint"] .portrait{background-position:0 0}
+.guardian[data-pose="study"] .portrait{background-position:0 100%}
+.guardian[data-pose="win"] .portrait{background-position:100% 100%}
+.guardian figcaption{position:relative;margin:-8px -5px 0;padding:2px 4px;background:#f0d29b;color:#4a3227;text-align:center;border:1px solid #8e6542;transform:rotate(-4deg);font-size:.73rem;font-weight:850}
+.guardian.cast{animation:guardian-cast .45s ease-out both}.spell{position:absolute;z-index:5;left:25%;bottom:37%;color:#59391c;background:#f8d783;padding:2px 9px;box-shadow:2px 3px #9e703f;font-size:1.2rem;font-weight:900;pointer-events:none;animation:spell .53s both}
+#mentorLine{min-height:2em;color:#295446;background:#e8e3c1;border-left:3px solid #799063;padding:6px 9px;font-size:.89rem}
+@keyframes guardian-cast{36%{transform:translate(9px,-4px) rotate(7deg)}}
+@keyframes spell{to{transform:translate(94px,-78px) rotate(15deg);opacity:0}}
+@media(max-width:740px){.guardian{left:4%;bottom:15px;width:76px}.guardian figcaption{font-size:.62rem}.combo{left:auto;right:0}.spell{left:20%}}
+@media(prefers-reduced-motion:reduce){.spell{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><p>六年级华文 · 分组打怪</p><h1>汉字守卫战</h1></header>
+<div class="scoreboard" id="scores" hidden aria-label="小组比分"></div>
+<div class="layout">
+<section class="field" id="field" data-boss="0" aria-label="纸雕战场">
+<canvas class="landscape" id="landscape" width="960" height="850" aria-hidden="true"></canvas>
+<div class="enemy-head"><span id="enemy">错字石怪</span><span class="progress-label" id="hpText">4 / 4</span></div>
+<progress class="hp" id="hp" aria-label="纸怪生命" max="4" value="4"></progress>
+<div class="battle-art" id="battleArt"><div class="monster" id="monster" aria-hidden="true"><i class="crests"></i><i class="face"></i><i class="mouth"></i><b class="mark" id="mark">形</b></div><figure class="guardian" id="guardian" data-pose="ready"><span class="portrait" role="img" aria-label="手绘汉字守卫老师"></span><figcaption>汉字守卫老师</figcaption></figure><span class="combo" id="combo">连击 0 / 3</span></div>
+<p class="arena-note" id="arenaNote">第一关 · 选字补句</p>
+</section>
+<section class="sheet">
+<div id="setup"><h2>和老师守住汉字山谷</h2>
+<p>各组轮流讨论并选答案。答对就攻击纸怪并得分。全班每连续答对三题，就触发一次额外攻击。</p>
+<p>每组有两张技能卡。「排除术」划掉两个错误选项，「蓄力击」答对时多打掉一格血。全场各可用一次，同一题只能使用一张。</p>
+<p>一起打败三只纸怪，最高分小组获胜。首次答对得 10 分，补练答对得 5 分。</p>
+<div class="controls"><label for="teamCount">组数</label><select id="teamCount"><option>2</option><option>3</option><option selected>4</option></select><button class="action" id="start">开始战斗</button></div></div>
+<div id="play" hidden><h2 id="turn" tabindex="-1"></h2><p id="mentorLine">仔细读题，和组员讨论后再选。</p><p class="prompt" id="prompt"></p><div class="options" id="options" role="group" aria-labelledby="prompt"></div>
+<div class="powers" id="powers"><button class="power" id="hint">排除术 · 划掉两个错项</button><button class="power" id="charge">蓄力击 · 伤害 +1</button></div>
+<div class="feedback" id="feedback" role="status" hidden><strong id="verdict"></strong><p id="explain"></p></div>
+<div class="controls"><button class="action" id="next" hidden>继续</button></div></div>
+<div id="end" hidden><h2 id="winner" tabindex="-1">山谷守住了！</h2><p id="result"></p><div class="controls"><button class="action" id="again">再战一次</button></div></div>
+</section>
+</div>
+<footer>华小 KSSR Semakan 2017</footer>
+</main>
+<script>
+"use strict";
+const categories = [
+  {name:"选字补句", rows:[
+    ["离开营地前，我们须彻底（　）灭篝火。","熄",["息","悉","惜"],"“熄”有火字旁。“熄灭篝火”就是使篝火灭掉。"],
+    ["同学们沿着河岸巡（　），留意水位的变化。","逻",["锣","箩","萝"],"“巡逻”指来回巡视。“逻”有走之旁。"],
+    ["队员先协力（　）运物资，再把箱子放进仓（　）。","搬、库",["班、库","搬、裤","班、裤"],"“搬”有提手旁。“仓库”是存放物资的地方。"],
+    ["我们记下观察到的现（　），并描绘昆虫的翅（　）。","象、膀",["像、膀","象、傍","像、傍"],"“现象”用“象”。“翅膀”的“膀”有月字旁。"]
+  ]},
+  {name:"读音配对",rows:[
+    ["「重新」和「重要」中的“重”，依次读什么？","chóng、zhòng",["zhòng、chóng","chóng、chóng","zhòng、zhòng"],"“重新”表示再一次。“重要”表示有很大的作用或意义。"],
+    ["「假期」和「假设」中的“假”，依次读什么？","jià、jiǎ",["jiǎ、jià","jià、jià","jiǎ、jiǎ"],"“假期”是休假的日子。“假设”是暂且设想。"],
+    ["先测量木板长度，再决定购买的数量。「测量、数量」中的“量”，依次读什么？","liáng、liàng",["liàng、liáng","liáng、liáng","liàng、liàng"],"表示测定长短、轻重等时读 liáng；表示数目或分量时读 liàng。"],
+    ["旧报纸记载了那艘船运载物资的经过。「记载、运载」中的“载”，依次读什么？","zǎi、zài",["zài、zǎi","zǎi、zǎi","zài、zài"],"“记载”是记录下来，读 zǎi。“运载”是装载并运输，读 zài。"]
+  ]},
+  {name:"词语拼图",rows:[
+    ["由于山路积水，领队决定（　）出发，等水退了再走。","暂缓",["催促","维持","恢复"],"“暂缓”指暂时推迟。“等水退了再走”就是线索。"],
+    ["薄雾还未散去，对岸的灯光时而看得见，时而看不清，显得（　）。","若隐若现",["一览无余","历历在目","灯火通明"],"“若隐若现”形容隐隐约约，看不真切。"],
+    ["我们沿路（　）不同鸟类，并把见到的特征（　）在笔记本上。","观察、记录",["考察、背诵","观看、陈列","观赏、估计"],"“观察”指有目的地察看。“记录”指把资料写下或保存下来。"],
+    ["同学向老师（　）水龙头漏水的问题，老师听后立刻作出（　）。","反映、反应",["反应、反映","反映、反映","反应、反应"],"“反映”在这里是把情况告诉老师。“反应”是听到消息后的回应或行动。"]
+  ]}
+];
+
+const $=id=>document.getElementById(id);
+categories[0].rows.push(
+  ["大家将捡到的物品交给值（　）老师。","勤",["琴","擒","芹"],"“值勤”指按规定轮流负责工作。"],
+  ["队员把散落的纸张收（　）起来，分类整理。","拢",["笼","垄","聋"],"“收拢”指把分散的东西聚集起来。"]
+);
+categories[1].rows.push(
+  ["「校对」和「学校」里的“校”，依次怎么读？","jiào、xiào",["xiào、jiào","jiào、jiào","xiào、xiào"],"“校对”指核对文字，读 jiào。“学校”的“校”读 xiào。"],
+  ["「供不应求」里的“供”和「应用」里的“应”，依次读什么？","gōng、yìng",["gòng、yìng","gōng、yīng","gòng、yīng"],"表示供应的“供”读 gōng。“应用”指使用，读 yìng。"]
+);
+categories[2].rows.push(
+  ["为了让更多人用上图书角，班长（　）了一个轮流借阅的办法。","拟定",["旁听","拆除","埋怨"],"“拟定”指制定计划或办法。"],
+  ["说明牌被雨水浸湿，几个字已经看不清。哪个四字词语最符合当时的情况？","字迹模糊",["字迹工整","一目了然","清晰可见"],"“模糊”表示不清楚。"]
+);
+const bosses=["错字石怪","乱音风怪","迷义纸龙"];
+const marks=["形","音","义"];
+const names=["第一组","第二组","第三组","第四组"];
+const maxHp=4;
+let scores=[], powers=[], stage=0, team=0, hp=maxHp, streak=0, deck=[], queue=[], seen, current, answered=false, move=null;
+
+function landscape(level){
+  const ctx=$("landscape").getContext("2d");
+  const palettes=[
+    ["#d5c593","#b3b68a","#809773","#526f54","#284c3d","#edcd82","#a85239"],
+    ["#bad5c7","#98b9a9","#719f9b","#507c80","#2d5664","#f4e0a7","#d19d60"],
+    ["#e8a481","#bf816e","#996859","#71534f","#444046","#ffd28e","#a64534"]
+  ];
+  const [sky,far,mid,near,ground,sun,roof]=palettes[level];
+  ctx.fillStyle=sky;
+  ctx.fillRect(0,0,960,850);
+  function cut(shape,color,edge){
+    ctx.save();
+    ctx.shadowColor="#22372a66";
+    ctx.shadowBlur=13;
+    ctx.shadowOffsetX=6;
+    ctx.shadowOffsetY=8;
+    ctx.beginPath();
+    shape.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    ctx.closePath();
+    ctx.fillStyle=color;
+    ctx.fill();
+    ctx.shadowColor="transparent";
+    ctx.lineWidth=3;
+    ctx.strokeStyle=edge||color;
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.fillStyle=sun;
+  ctx.beginPath();
+  ctx.arc(level===1?742:218,186,77,0,Math.PI*2);
+  ctx.fill();
+  for(const [j,color] of [far,mid,near].entries()){
+    const offset=55*j;
+    const tops=Array.from({length:10},(_,i)=>[i*107,295+offset+((i*71+j*53)%130)-((i+j)%3===1?100:0)]);
+    cut([...tops,[963,850],[0,850]],color);
+  }
+  cut([[0,652],[173,577],[328,660],[540,577],[697,590],[960,524],[960,850],[0,850]],ground);
+  cut([[0,810],[145,702],[285,686],[419,636],[509,637],[643,593],[681,598],[533,654],[353,714],[207,738],[90,850]],"#cbb17d");
+  for(const [x,y,h] of [[36,632,158],[104,615,126],[167,595,105],[796,574,102],[865,604,153],[943,617,172],[718,560,82]]){
+    cut([[x,y-h],[x+h*.37,y-h*.39],[x+h*.21,y-h*.41],[x+h*.47,y-h*.13],[x+8,y-h*.13],[x+8,y],[x-8,y],[x-8,y-h*.13],[x-h*.46,y-h*.13],[x-h*.19,y-h*.41],[x-h*.34,y-h*.39]],ground);
+    cut([[x,y-h],[x-4,y-h*.18],[x-h*.45,y-h*.13],[x-h*.19,y-h*.41],[x-h*.34,y-h*.39]],near);
+  }
+  const shrineX=level===1?185:749;
+  const shrineY=level===1?457:386;
+  cut([[shrineX-31,shrineY],[shrineX+32,shrineY],[shrineX+35,shrineY+46],[shrineX-34,shrineY+46]],sun);
+  cut([[shrineX-48,shrineY+8],[shrineX,shrineY-32],[shrineX+48,shrineY+8]],roof);
+  ctx.fillStyle=ground;
+  ctx.fillRect(shrineX-9,shrineY+16,18,30);
+  for(let i=0;i<3500;i++){
+    const x=(i*173+Math.floor(i/31))%960,y=(i*613+Math.floor(i/7))%850;
+    ctx.fillStyle=i%3?"#f8e6b919":"#31453220";
+    ctx.fillRect(x,y,1+i%4,1);
+  }
+}
+function shards(){
+  for(let i=0;i<20;i++){
+    const chip=document.createElement("i");
+    const angle=i/20*Math.PI*2, radius=72+i%5*16;
+    chip.className="effect-shard";
+    chip.setAttribute("aria-hidden","true");
+    chip.style.setProperty("--dx",`${Math.cos(angle)*radius}px`);
+    chip.style.setProperty("--dy",`${Math.sin(angle)*radius}px`);
+    chip.style.setProperty("--size",`${8+i%4*4}px`);
+    chip.style.setProperty("--color",["#f7d57e","#ce794a","#eed9ac","#97b786"][i%4]);
+    $("battleArt").append(chip);
+    setTimeout(()=>chip.remove(),850);
+  }
+}
+landscape(0);
+function shuffled(items){
+  const copy=[...items];
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+function scoreboard(){
+  $("scores").replaceChildren();
+  scores.forEach((score,i)=>{
+    const node=document.createElement("div");
+    node.className="score";
+    if(i===team && stage<bosses.length) node.classList.add("active");
+    node.textContent=`${names[i]} · ${score} 分`;
+    const status=document.createElement("small");
+    status.textContent=`剩 ${Number(powers[i].hint)+Number(powers[i].charge)} 张技能卡`;
+    node.append(status);
+    $("scores").append(node);
+  });
+}
+function mentor(pose,line){
+  $("guardian").dataset.pose=pose;
+  $("mentorLine").textContent=line;
+}
+function castWord(){
+  const guardian=$("guardian");
+  guardian.classList.remove("cast");
+  void guardian.offsetWidth;
+  guardian.classList.add("cast");
+  const spell=document.createElement("span");
+  spell.className="spell";
+  spell.textContent=["形","音","义"][stage];
+  spell.setAttribute("aria-hidden","true");
+  $("battleArt").append(spell);
+  setTimeout(()=>spell.remove(),560);
+}
+function life(){
+  $("hp").value=hp;
+  $("hpText").textContent=`${hp} / ${maxHp}`;
+  $("combo").textContent=`连击 ${streak} / 3`;
+}
+function newStage(){
+  hp=maxHp;
+  deck=shuffled(categories[stage].rows);
+  queue=[];
+  seen=new Set();
+  $("field").dataset.boss=stage;
+  landscape(stage);
+  $("enemy").textContent=bosses[stage];
+  $("mark").textContent=marks[stage];
+  $("arenaNote").textContent=`第${"一二三"[stage]}关 · ${categories[stage].name}`;
+  const monster=$("monster");
+  monster.className="";
+  void monster.offsetWidth;
+  monster.className="monster";
+  life();
+  question();
+}
+function question(){
+  if(!deck.length){deck=shuffled(queue);queue=[];}
+  current=deck.shift();
+  mentor("ready","仔细读题，和组员讨论后再选。");
+  move=null;
+  $("hint").disabled=!powers[team].hint;
+  $("charge").disabled=!powers[team].charge;
+  $("charge").textContent="蓄力击 · 伤害 +1";
+  const [prompt,answer,distractors]=current;
+  answered=false;
+  scoreboard();
+  $("turn").textContent=`${names[team]}出战${seen.has(current)?" · 补练":""}`;
+  $("prompt").textContent=prompt;
+  $("options").replaceChildren();
+  $("feedback").hidden=true;
+  $("next").hidden=true;
+  $("monster").classList.remove("hit");
+  shuffled([answer,...distractors]).forEach((choice,i)=>{
+    const option=document.createElement("button");
+    option.className="option";
+    option.textContent=`${"ABCD"[i]}　${choice}`;
+    option.dataset.choice=choice;
+    option.onclick=()=>check(option);
+    $("options").append(option);
+  });
+  $("turn").focus({preventScroll:true});
+}
+function check(pick){
+  if(answered) return;
+  answered=true;
+  const [,answer,,explain]=current;
+  const hit=pick.dataset.choice===answer;
+  const points=seen.has(current)?5:10;
+  seen.add(current);
+  for(const option of $("options").children){
+    option.disabled=true;
+    if(option.dataset.choice===answer) option.classList.add("good");
+  }
+  $("hint").disabled=true;
+  $("charge").disabled=true;
+  if(hit){
+    streak++;
+    const combo=streak===3;
+    if(combo) streak=0;
+    const damage=1+Number(combo)+Number(move==="charge");
+    hp=Math.max(0,hp-damage);
+    shards();
+    castWord();
+    mentor(hp?"ready":"win",hp?"答得好！这个字帮我们击中了纸怪。":"这只纸怪被击退了！准备去下一站。");
+    scores[team]+=points;
+    life();
+    scoreboard();
+    $("monster").classList.add(hp?"hit":"down");
+    const effect=document.createElement("span");
+    effect.className="attack";
+    effect.textContent=combo?`三连击 −${damage}`:hp?`命中 −${damage}`:"击退！";
+    effect.setAttribute("aria-hidden","true");
+    $("battleArt").append(effect);
+    setTimeout(()=>effect.remove(),950);
+    $("verdict").textContent=`${combo?"三连击！":""}${hp?`伤害 ${damage} 格！`:"纸怪已被击退！"} ${names[team]}＋${points} 分`;
+  } else {
+    streak=0;
+    life();
+    mentor("study","先读一读解析，等会儿还有机会再挑战。");
+    queue.push(current);
+    pick.classList.add("bad");
+    $("verdict").textContent=`纸怪挡下了攻击。正确答案是「${answer}」。`;
+  }
+  $("explain").textContent=explain;
+  $("feedback").classList.toggle("wrong",!hit);
+  $("feedback").hidden=false;
+  $("next").textContent=hp?"下一组":stage===bosses.length-1?"查看战报":"挑战下一只纸怪";
+  $("next").hidden=false;
+  $("next").focus();
+}
+function begin(){
+  stage=0;
+  team=0;
+  scores=Array(Number($("teamCount").value)).fill(0);
+  powers=scores.map(()=>({hint:true,charge:true}));
+  streak=0;
+  $("setup").hidden=true;
+  $("end").hidden=true;
+  $("scores").hidden=false;
+  $("play").hidden=false;
+  newStage();
+}
+function usePower(power){
+  if(answered || move || !powers[team][power]) return;
+  move=power;
+  powers[team][power]=false;
+  $("hint").disabled=true;
+  $("charge").disabled=true;
+  if(power==="hint"){
+    mentor("hint","我划掉了两个错项。再比较剩下的选项。");
+    const answer=current[1];
+    [...$("options").children].filter(b=>b.dataset.choice!==answer).slice(0,2).forEach(option=>{
+      option.disabled=true;
+      option.classList.add("eliminated");
+    });
+  }else{
+    mentor("hint","蓄力好了！答对就能多打掉一格血。");
+    $("charge").textContent="蓄力已就绪";
+    shards();
+  }
+  scoreboard();
+}
+$("hint").onclick=()=>usePower("hint");
+$("charge").onclick=()=>usePower("charge");
+$("start").onclick=begin;
+$("again").onclick=()=>{
+  $("end").hidden=true;
+  $("setup").hidden=false;
+  $("scores").hidden=true;
+  $("field").dataset.boss=0;
+  landscape(0);
+  streak=0;
+  $("enemy").textContent=bosses[0];
+  $("mark").textContent=marks[0];
+  $("arenaNote").textContent="第一关 · 选字补句";
+  $("monster").className="monster";
+  mentor("ready","仔细读题，和组员讨论后再选。");
+  hp=maxHp;
+  life();
+  $("teamCount").focus();
+};
+$("next").onclick=()=>{
+  if(!answered) return;
+  team=(team+1)%scores.length;
+  if(hp){question();return;}
+  stage++;
+  if(stage<bosses.length){newStage();return;}
+  const best=Math.max(...scores);
+  const winners=scores.flatMap((score,i)=>score===best?[names[i]]:[]);
+  $("play").hidden=true;
+  $("end").hidden=false;
+  mentor("win","山谷守住了！");
+  $("result").textContent=`${winners.join("、")}${winners.length>1?"并列第一":"获胜"}，最高分 ${best} 分。`;
+  scoreboard();
+  $("winner").focus();
+};
+</script>
+</body>
+</html>
