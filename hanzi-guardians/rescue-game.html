@@ -21,7 +21,7 @@
 <section class="sheet" aria-label="救援进度">
   <p class="stage" id="stage"></p>
   <h2>找到线索，救出字灵</h2>
-  <p>用方向键、下方按钮，或点相邻格移动。拿到「笺」后走到「锁」，答对四选一就能救出字灵。</p>
+  <p>用方向键、下方按钮，或点相邻格移动。拿到「笺」后走到「锁」，答对两道四选一就能救出字灵。</p>
   <div class="status"><span id="steps">步数 0</span><span id="shield">纸盾 0</span></div>
   <div class="pad" aria-label="移动方向">
     <button type="button" data-dir="up" aria-label="向上">↑</button>
@@ -38,24 +38,68 @@
 </main>
 <dialog class="modal" id="gateDialog" aria-labelledby="gateTitle">
   <h2 id="gateTitle">救援门 · 四选一</h2>
+  <p class="stage" id="gateProgress"></p>
   <p id="question"></p>
   <p class="hint" id="doorClue"></p>
   <div class="options" id="options" role="group" aria-labelledby="question"></div>
   <p id="result" role="status"></p>
+  <button class="action" id="nextQuestion" hidden>解开第二道锁</button>
   <button class="action" id="close">先回地图</button>
 </dialog>
 <script>
 "use strict";
 const levels=[
-  {name:"竹径 · 字形", spirit:"眺", map:["..#..G.","..#.#..",".C...S.","..#..#.",".....#.","##.#...","P......"], patrol:[[4,1],[4,2],[4,3],[4,4]], prompt:"站在观景台上，我们向远处（　）望。", answer:"眺", choices:["跳","桃","挑"], clue:"这个动作是用眼睛看的，留意表示器官的偏旁。", reason:"「眺」有目字旁。「眺望」指从高处或远处望。"},
-  {name:"溪桥 · 字音", spirit:"折", map:["..#...G",".C..#..","..#....","....##.","##..S..","...##..","P......"], patrol:[[3,0],[3,1],[3,2],[3,3],[2,3],[1,3]], prompt:"队员折断细树枝后，又折回营地。「折断、折回」中的「折」依次怎么读？", answer:"zhé、zhé", choices:["shé、zhé","zhē、shé","zhé、zhē"], clue:"「折断」在这里是把东西弄断；「折回」是掉转方向回来。", reason:"「折断」和「折回」的「折」都读 zhé。「树枝折了」也可以读 shé。"},
-  {name:"雾峰 · 字义", spirit:"迂", map:[".G...#.",".#.#...",".C....#","...#...","##...S.","...###.","......P"], patrol:[[3,0],[3,1],[3,2],[3,3],[4,3],[5,3]], prompt:"前方小桥正在维修，大家决定迂回前往观景台。「迂回」在这里是什么意思？", answer:"绕道前往", choices:["加快脚步","沿原路返回","停在原地等待"], clue:"小桥走不了，但观景台还是目的地。想一想怎样才能继续走。", reason:"「迂回」在这里指绕道前往。大家改变的是路线，目的地仍是观景台。"}
+  {name:"竹径 · 字形",spirit:"眺", map:["..#..G.","..#.#..",".C...S.","..#..#.",".....#.","##.#...","P......"],patrol:[[4,1],[4,2],[4,3],[4,4]],tip:"先看偏旁，再把字放回词句里读一遍。"},
+  {name:"溪桥 · 字音",spirit:"折", map:["..#...G",".C..#..","..#....","....##.","##..S..","...##..","P......"],patrol:[[3,0],[3,1],[3,2],[3,3],[2,3],[1,3]],tip:"同一个字放进不同词语里，可能要换一种读音。"},
+  {name:"雾峰 · 字义",spirit:"迂", map:[".G...#.",".#.#...",".C....#","...#...","##...S.","...###.","......P"],patrol:[[3,0],[3,1],[3,2],[3,3],[4,3],[5,3]],tip:"结合前后句，找出提示词，再判断字词在这句话里的意思。"}
+];
+// Each row contains a prompt, the correct option, three distractors, a hint and an explanation.
+const bank=[
+ [
+  ["登上观景台后，我们向远处（　）望。","眺","跳","桃","挑","这个动作离不开眼睛。","「眺」有目字旁。「眺望」指向远处望。"],
+  ["队员把水壶挂在背包上，把观察日记（　）进内袋。","塞","赛","寨","寒","这个字表示把东西放进较小的空间。","「塞」能表示把东西放进空间里，这里读 sāi。"],
+  ["小贩用竹（　）装着一篮篮新鲜的蔬菜。","筐","框","眶","匡","容器是用竹条编成的。","「筐」有竹字头。「竹筐」是编成的盛物容器。"],
+  ["哪一个词写得正确？","清澈","清撤","青澈","清辙","这个词常用来形容水清得可以看见底。","「清澈」两字都有三点水，形容液体清净透明。"],
+  ["技师先勘（　）地形，再决定把木桥搭在哪里。","察","侧","擦","拆","这里强调到现场仔细观察地形。","「勘察」表示到现场察看、调查，例如勘察地形。"],
+  ["石壁上的（　）隙很窄，光线从那里透进来。","缝","逢","锋","峰","这里指两部分之间的空隙。","「缝隙」用绞丝旁的「缝」，在这个词里读 fèng。"],
+  ["祖父把旧铁器上的（　）迹擦去，露出原来的金属表面。","锈","绣","秀","透","这个字和金属有关。","「锈」有金字旁。「锈迹」是金属生锈后留下的痕迹。"],
+  ["哪一组填字都正确？把包裹（　）好，再把地址（　）在盒面上。","封、写","峰、写","封、泻","蜂、泻","前一空是封闭盒口，后一空是用笔记录。","「封好」指封闭盒口。「写」表示用文字记录。"],
+  ["讲解员的提醒很（　）切，让第一次参观的孩子放松下来。","亲","新","辛","薪","这里用的是形容待人温和、容易亲近的词。","「亲切」表示亲近而温和。"],
+  ["哪一个句子里没有错别字？","雨一停，大家便整装待发。","雨一停，大家便整妆待发。","雨一停，大家便整装代发。","雨一停，大家便整妆代发。","这里是整理装备、等待出发。","「整装待发」指整理好装备，等待出发。"]
+ ],
+ [
+  ["「折叠」和「折扣」中的「折」，依次读什么？","zhé、zhé","shé、zhé","zhē、shé","zhé、zhē","一个表示弯折，一个表示按比例减价。","「折叠」和「折扣」中的「折」都读 zhé。"],
+  ["「参差」的「差」与「差别」的「差」，依次读什么？","cī、chā","chā、cī","chà、chā","chāi、chà","「参差」形容长短、高低不齐。","「参差」读 cēncī。「差别」读 chābié。"],
+  ["「银行」与「行走」的「行」，依次读什么？","háng、xíng","xíng、háng","háng、háng","xíng、xíng","想想哪个是机构名称，哪个表示走路。","「银行」的「行」读 háng。「行走」的「行」读 xíng。"],
+  ["「和面」与「和好」的「和」，依次读什么？","huó、hé","hé、huó","huò、hé","huó、hè","和面是用水把面粉搅拌揉匀。","「和面」读 huómiàn。「和好」读 héhǎo。"],
+  ["「露水」与「露面」中的「露」，依次读什么？","lù、lòu","lòu、lù","lù、lù","lòu、lòu","前者是水珠，后者指当众出现。","「露水」读 lùshuǐ。「露面」读 lòumiàn。"],
+  ["「宝藏」与「躲藏」里的「藏」，依次怎么读？","zàng、cáng","cáng、zàng","zàng、zàng","cáng、cáng","一个说的是珍贵的东西，一个表示把自己藏起来。","「宝藏」读 bǎozàng。「躲藏」读 duǒcáng。"],
+  ["「间隔」与「房间」中的「间」，依次怎么读？","jiàn、jiān","jiān、jiàn","jiàn、jiàn","jiān、jiān","「间隔」说的是事物之间隔着一段距离。","「间隔」读 jiàngé。「房间」读 fángjiān。"],
+  ["这根绳子系得很牢。「系得很牢」的「系」读什么？","jì","xì","jī","xī","在句中，「系」是把绳子打结拴住。","表示打结、扣住时读 jì，如「系鞋带」。"],
+  ["「乐曲」的「乐」和「快乐」的「乐」，依次读什么？","yuè、lè","lè、yuè","yuè、yuè","lè、lè","前者和音乐有关，后者表示高兴。","「乐曲」读 yuèqǔ。「快乐」读 kuàilè。"],
+  ["「处理」和「到处」里的「处」，依次怎么读？","chǔ、chù","chù、chǔ","chù、chù","chǔ、chǔ","前者表示办理事情，后者与地点有关。","「处理」读 chǔlǐ。「到处」读 dàochù。"]
+ ],
+ [
+  ["前方的小桥正在维修，大家决定迂回前往观景台。「迂回」在这里是什么意思？","绕道前往","加快脚步","沿原路返回","停在原地等待","路线改了，目的地仍是观景台。","「迂回」在这句里指绕道前往。"],
+  ["两组比分一直紧咬，这场比赛势均力敌。「势均力敌」在句中形容什么？","双方实力相当","双方不愿比赛","一方占绝对优势","双方人数逐渐减少","「均」表示相等，找出与实力接近相符的选项。","「势均力敌」形容双方的力量差不多。"],
+  ["请把破损的纸箱搁置一旁，先搬完完好的箱子。「搁置」在这里是什么意思？","暂时放在一边","立刻拆开检查","移到别处丢弃","按原样重新封好","先搬另一批，破损的箱子此刻怎么处理？","「搁置」在这里表示暂且放在一边。"],
+  ["同学们不约而同地转身看向门口。哪种情形最符合「不约而同」？","没有事先商量，却做了同样的事","先商量好，再按计划做","因为意见不同而分开行动","听到老师提醒后依次行动","留意「不约」和「同」分别表示什么。","「不约而同」指没有事先约定，却作出相同的行动或想法。"],
+  ["山洪冲走了木桥，居民暂时与外界（　）联系。","中断","维持","恢复","加强","桥被冲走后，原本有的联系暂时怎样了？","「中断」指原来进行着的事情中途停止。"],
+  ["午后的阳光很强，进了林子，光线顿时变得柔和。「顿时」可以换成哪个词？","立刻","渐渐","偶尔","一直","变化发生在刚走进林子的那一刻。","「顿时」表示立刻、一时间。"],
+  ["这项任务颇为棘手，大家分工后才解决。「棘手」在这里是什么意思？","难以处理","很快完成","内容简单","值得庆祝","后文说需要分工才能解决。","「棘手」形容事情难以处理。"],
+  ["班长收集了大家的建议，再从中筛选出可行的方法。「筛选」指什么？","从多项中挑出合适的","把所有建议照抄下来","随便抽出一项","把不同意见隐瞒起来","「可行」是选出方法的条件。","「筛选」指按一定条件，从许多东西中挑出合适的。"],
+  ["小雨耐心地解释游戏规则，让原本困惑的同学（　）。","恍然大悟","心不在焉","不知所措","若无其事","前面没弄懂，听完解说之后突然明白了。","「恍然大悟」形容一下子明白过来。"],
+  ["展柜上的说明牌提醒游客，拍照时应避免使用闪光灯。「避免」的意思是什么？","设法不让某事发生","尽可能让每个人都做","暂时学会一项技巧","提早知道将来的结果","说明牌希望减少闪光灯的使用。","「避免」是设法不让某种情况发生。"]
+ ]
 ];
 for(const level of levels) level.patrol.push(...level.patrol.slice(1,-1).reverse());
 const $=id=>document.getElementById(id);
 const directions={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 const arrows={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"};
 let phase=0, position, start, guardTurn, collected, shield, steps, solved, trail, waiting;
+let questions, gateIndex;
+const decks=bank.map(()=>[]);
+const lockCount=2;
 const map=$("map");
 const cells=Array.from({length:49},(_,i)=>{
   const button=document.createElement("button");
@@ -103,6 +147,9 @@ function paint(){
 }
 function setup(index){
   phase=index;
+  if(decks[index].length<lockCount) decks[index]=shuffle([...bank[index]]);
+  questions=decks[index].splice(0,lockCount);
+  gateIndex=0;
   const level=levels[index];
   const row=level.map.findIndex(line=>line.includes("P"));
   start=[level.map[row].indexOf("P"),row]; position=[...start];
@@ -138,7 +185,7 @@ function moveTo(x,y){
     if(caught){shield--;info="纸盾挡住了纸怪！";}
     if(tile(x,y)==="C"&&!collected.note){
       collected.note=true;
-      $("clue").textContent=`线索簿 · ${level.clue}`;
+      $("clue").textContent=`线索簿 · ${level.tip}`;
       info="找到了线索！现在可以去开救援门。";
     }
     if(tile(x,y)==="S"&&!collected.shield){
@@ -164,37 +211,52 @@ function shuffle(list){
   }
   return list;
 }
-function openGate(){
-  const level=levels[phase];
-  waiting=true;
-  $("question").textContent=level.prompt;
-  $("doorClue").textContent=level.clue;
+function drawQuestion(){
+  const [prompt,answer,...rest]=questions[gateIndex];
+  const [a,b,c,hint,reason]=rest;
+  $("gateProgress").textContent=`第 ${gateIndex+1} / ${lockCount} 道锁`;
+  $("question").textContent=prompt;
+  $("doorClue").textContent=hint;
   $("result").textContent="";
   $("close").textContent="先回地图";
+  $("nextQuestion").hidden=true;
   $("options").replaceChildren();
-  shuffle([level.answer,...level.choices]).forEach((value,i)=>{
+  for(const [i,value] of shuffle([answer,a,b,c]).entries()){
     const button=document.createElement("button");
     button.type="button";button.className="answer";
     button.textContent=`${"ABCD"[i]}　${value}`;
     button.addEventListener("click",()=>{
-      if(value!==level.answer){
+      if(value!==answer){
         button.disabled=true;button.classList.add("incorrect");
-        $("result").textContent="门还没打开。看看线索，再试一个选项。";
-        const next=[...$("options").children].find(option=>!option.disabled);
-        next?.focus();
+        $("result").textContent=`还差一点。${hint}`;
+        [...$("options").children].find(option=>!option.disabled)?.focus();
         return;
       }
       button.classList.add("correct");
       for(const option of $("options").children)option.disabled=true;
-      solved=true;
-      $("result").textContent=`救出「${level.spirit}」！${level.reason}`;
-      $("close").textContent="带字灵离开";
-      $("close").focus();
+      gateIndex++;
+      solved=gateIndex===lockCount;
+      $("result").textContent=(solved?`救出「${levels[phase].spirit}」！`:"第一道锁打开了！")+reason;
+      if(solved){
+        $("close").textContent="带字灵离开";
+        $("close").focus();
+      }else{
+        $("nextQuestion").hidden=false;
+        $("nextQuestion").focus();
+      }
     });
     $("options").append(button);
-  });
+  }
+}
+function openGate(){
+  waiting=true;
+  drawQuestion();
   $("gateDialog").showModal();
 }
+$("nextQuestion").onclick=()=>{
+  drawQuestion();
+  $("options").firstElementChild.focus();
+};
 function celebrate(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   $("rain").replaceChildren();
