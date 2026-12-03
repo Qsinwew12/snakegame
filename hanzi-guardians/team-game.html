@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>打开字匣 · 六年级华文分组游戏</title>
+<!-- Papercraft: an archive of folded card pockets. Pine board, rust tabs, ochre and cream stock.
+     Upper-left light, 2 px cut edges, warm contact shadows. Front-facing text at projector scale.
+     Pocket flaps rise about the top crease in 650 ms. No ambient motion or sound during discussion. -->
+<style>
+:root{--ink:#243a31;--pine:#24483e;--cream:#faf0d5;--rust:#903e31;--grain:repeating-linear-gradient(104deg,#48301908 0 1px,transparent 1px 6px)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--grain),#e9dec0;font:18px/1.55 "PingFang SC","Microsoft YaHei",sans-serif}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #a24b2f;outline-offset:4px}[hidden]{display:none!important}
+main{width:min(1120px,calc(100% - 36px));margin:24px auto}header{display:flex;align-items:end;justify-content:space-between;gap:12px;padding-bottom:15px;border-bottom:1px solid #9c8961}header p{margin:0;font-size:.83rem}h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;margin:0;line-height:1.23}h1{font-size:clamp(2.6rem,8vw,5rem);letter-spacing:-.06em;color:var(--pine)}h2{font-size:clamp(1.7rem,4vw,2.6rem)}.caption{letter-spacing:.13em;color:#783f2f;font-weight:750}.paper{margin-top:22px;background:var(--grain),var(--cream);border:1px solid #a49166;padding:clamp(18px,4vw,36px);box-shadow:2px 4px #c3ad81,8px 12px 22px #65492a36}.paper ul{padding-left:1.35em}.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}.action{min-height:44px;background:var(--grain),var(--pine);border:1px solid #173b31;color:#fff3d2;padding:8px 15px;border-radius:2px 5px 4px 2px;box-shadow:1px 3px #15382f;font-weight:750}.action.light{background-color:#ead6a9;color:var(--ink);border-color:#977e56;box-shadow:1px 3px #aa8f65}select{padding:7px;background:#fbefd2;border:1px solid #8b7753;color:var(--ink)}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin:20px 0 12px}.score{background:var(--grain),#f3e7c8;border:1px solid #ac9870;padding:7px 13px;display:flex;align-items:center;justify-content:space-between;gap:7px}.score strong{font-size:1.45rem}.score[aria-current=true]{background:#eed39b;border:2px solid #914739;padding:6px 12px}.turn{margin:0 0 15px;font-weight:750}.cabinet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;background:var(--grain),#305648;padding:clamp(12px,3vw,28px);border:1px solid #20392f;border-radius:4px;box-shadow:3px 5px #1c3e33,11px 13px 23px #62462844;color:var(--cream)}.cabinet h3{margin:0 0 10px;text-align:center;font-size:1rem}.pockets{display:grid;gap:11px}.pocket{position:relative;isolation:isolate;min-height:57px;padding:12px 5px 4px;background:var(--grain),#eee0b8;border:1px solid #a89060;border-radius:3px 5px 4px 2px;box-shadow:inset 1px 1px #fff3d3,1px 3px #a18b62,4px 6px 9px #19392f;color:var(--ink);font-weight:850}.pocket:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:22px;background:#d1b47d;clip-path:polygon(0 0,100% 0,63% 100%,37% 100%)}.pocket:hover:not(:disabled){background-color:#f6d79a;transform:translateY(-2px)}.pocket:disabled{opacity:.55;cursor:default;box-shadow:none}.pocket small{display:block;font-size:.7rem;font-weight:500}
+dialog{width:min(690px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;background:var(--grain),var(--cream);color:var(--ink);padding:clamp(17px,4vw,35px);border:1px solid #997f58;box-shadow:3px 5px #9a8159,12px 21px 32px #25382955;transform-origin:top;animation:flip .65s both}dialog::backdrop{background:#192d25aa}dialog p{margin:12px 0}.task{font-size:clamp(1.2rem,4vw,1.68rem);font-weight:750}.key{border-left:4px solid var(--rust);background:#f0deb1;padding:10px 16px}.key p{margin:5px 0}.final-score{font-size:1.4rem;font-weight:800;color:var(--rust)}footer{margin:21px 0;font-size:.82rem}a{color:#284e41}@keyframes flip{0%{transform:perspective(1000px) rotateX(-45deg)}40%{transform:perspective(1000px) rotateX(5deg)}100%{transform:rotateX(0)}}@media(max-width:560px){main{width:calc(100% - 24px);margin-top:14px}header{align-items:start;flex-direction:column;gap:4px}.cabinet{gap:7px}.cabinet h3{font-size:.83rem}.pocket{font-size:.9rem}.score{padding:4px 8px}.score[aria-current=true]{padding:3px 7px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.option{min-height:54px;text-align:left;border:1px solid #9e885c;background:var(--grain),#f4e4bb;color:var(--ink);padding:8px 11px;box-shadow:1px 3px #ae9870;font-weight:700}
+.option:not(:disabled):hover{background-color:#f3cb78}.option.correct{background-color:#d3dfb7}.option.wrong{background-color:#eac1ad}.action:disabled{opacity:.68;cursor:default}
+.token{display:block;font-size:.69rem;font-weight:650;color:#81432e}.score>span{min-width:0}.score strong{white-space:nowrap}
+
+/* The three question banks are foothill, bridge, and summit stations on one paper diorama. */
+.game-scene{position:relative;isolation:isolate;overflow:hidden;padding:22px clamp(9px,3vw,34px) 30px;border:1px solid #576a4a;border-radius:4px 9px 5px 5px;background:#c7cfab;box-shadow:2px 4px #6c7751,8px 13px 25px #4a4b3250}
+.scene-art{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.scene-label{width:max-content;max-width:100%;margin:0 0 87px auto;padding:3px 11px;background:var(--grain),#f0d79e;color:#593a27;border:1px solid #9a7850;box-shadow:2px 4px #79644966;font-size:.83rem;font-weight:800;transform:rotate(3deg)}
+.cabinet{gap:clamp(8px,3vw,36px);align-items:start;background:none;border:0;box-shadow:none;padding:0}
+.cabinet section{position:relative;padding:9px clamp(5px,1.5vw,17px) 16px;border:1px solid #263f32;background:var(--grain),#335747ea;box-shadow:inset 1px 1px #9bb18b,2px 5px #223d30,7px 10px 17px #203a31a0;transform-origin:bottom;animation:flip .74s both}
+.cabinet section:nth-child(2){margin-top:-24px;animation-delay:.06s}.cabinet section:nth-child(3){margin-top:-49px;animation-delay:.12s}
+.cabinet h3{display:table;margin:-22px auto 13px;padding:3px 10px;background:var(--grain),#eed6a0;border:1px solid #8b6f49;color:#403727;box-shadow:1px 3px #533f2f;transform:rotate(-3deg)}
+.cabinet section:nth-child(2) h3{transform:rotate(2deg)}.cabinet section:nth-child(3) h3{background-color:#e6b373}
+.pocket{overflow:hidden;background-color:#edddb1}.pocket:before{transform-origin:top;transition:transform .24s ease,height .24s ease;background:var(--grain),#c5a36d}.pocket:hover:not(:disabled):before{transform:perspective(110px) rotateX(43deg);height:28px}
+.pocket:disabled:before{transform:perspective(110px) rotateX(64deg)}.pocket:disabled{background-color:#bac49e}
+.key.flash-good{border-color:#466747;background:#dce7c1;animation:key-open .52s both;transform-origin:top}
+.key.flash-wrong{border-color:#994b36;background:#f1d9b6;animation:key-open .52s both;transform-origin:top}
+dialog.double-mode{border:2px solid #a76821;box-shadow:0 0 0 5px #e9bf6c,4px 9px #a97537,12px 21px 32px #25382955}
+dialog.double-mode #drawerInfo{background:#ecc36d;color:#5e3719;display:table;padding:3px 10px;box-shadow:2px 3px #b18249}
+.effect-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.chip{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:calc(var(--size)*.65);background:var(--color);box-shadow:1px 2px #62452c67;transform-origin:bottom;animation:fly .9s cubic-bezier(.2,.68,.31,1) both;animation-delay:var(--delay)}
+@keyframes key-open{0%{transform:perspective(430px) rotateX(-54deg)}48%{transform:rotateX(6deg)}100%{transform:rotateX(0)}}
+@keyframes fly{0%{transform:translate(0,0) rotate(0);opacity:1}60%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--spin));opacity:0}}
+@media(max-width:560px){.scene-label{margin-bottom:68px}.cabinet h3{padding-inline:4px}.cabinet section:nth-child(3){margin-top:-33px}.cabinet section:nth-child(2){margin-top:-16px}}
+@media(prefers-reduced-motion:reduce){.chip{display:none}.pocket:before{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div><p class="caption">六年级华文 · 分组竞赛</p><h1>打开字匣</h1></div><p>华小 · KSSR Semakan 2017</p></header>
+<section id="setup" class="paper">
+<h2>哪一组能解开最多字匣？</h2>
+<ul>
+<li>各组轮流选一个字匣。全组讨论后，派代表从四个选项中选答案。</li>
+<li>每组有一次「双倍卡」。选答案前可使用，答对得双倍分。答错不扣分，但会用掉这张卡。</li>
+<li>共有 12 个字匣。全部打开后，最高分小组获胜，同分并列。</li>
+</ul>
+<div class="controls"><label for="count">参赛组数</label><select id="count"><option>2</option><option>3</option><option selected>4</option></select><button class="action" id="start">开始比赛</button></div>
+</section>
+<section id="game" hidden>
+<div id="scores" class="scores" aria-label="小组比分"></div>
+<p class="turn" id="turn" role="status" tabindex="-1"></p>
+<div class="game-scene" id="scene">
+<canvas class="scene-art" id="sceneArt" width="1140" height="600" aria-hidden="true"></canvas>
+<p class="scene-label" id="sceneLabel">已打开 0 / 12 个字匣</p>
+<div class="cabinet" id="board" aria-label="选题区"></div>
+</div>
+<section class="paper" id="finish" hidden><h2 id="winner" tabindex="-1"></h2><p class="final-score" id="finalScore"></p><div class="controls"><button class="action light" id="restart">重新分组</button></div></section>
+</section>
+<dialog id="drawer" aria-labelledby="drawerTitle"><div class="effect-layer" id="effects" aria-hidden="true"></div>
+<p class="caption" id="drawerInfo"></p><h2 id="drawerTitle"></h2>
+<p class="task" id="prompt"></p>
+<div id="options" class="options" role="group" aria-label="答案选项"></div>
+<div class="key" id="key" hidden><strong id="answer"></strong><p id="explain"></p></div>
+<div class="controls" id="before"><button class="action" id="double">使用双倍卡</button><button class="action light" id="back">返回选题</button></div>
+<div class="controls" id="after" hidden><button class="action" id="continue">下一组</button></div>
+</dialog>
+<footer><a href="./">← 返回汉字山谷</a></footer>
+</main>
+<script>
+"use strict";
+const categories = [
+  {name:"选字补句", rows:[
+    ["离开营地前，我们须彻底（　）灭篝火。","熄",["息","悉","惜"],"“熄”有火字旁。“熄灭篝火”就是使篝火灭掉。"],
+    ["同学们沿着河岸巡（　），留意水位的变化。","逻",["锣","箩","萝"],"“巡逻”指来回巡视。“逻”有走之旁。"],
+    ["队员先协力（　）运物资，再把箱子放进仓（　）。","搬、库",["班、库","搬、裤","班、裤"],"“搬”有提手旁。“仓库”是存放物资的地方。"],
+    ["我们记下观察到的现（　），并描绘昆虫的翅（　）。","象、膀",["像、膀","象、傍","像、傍"],"“现象”用“象”。“翅膀”的“膀”有月字旁。"]
+  ]},
+  {name:"读音配对",rows:[
+    ["「重新」和「重要」中的“重”，依次读什么？","chóng、zhòng",["zhòng、chóng","chóng、chóng","zhòng、zhòng"],"“重新”表示再一次。“重要”表示有很大的作用或意义。"],
+    ["「假期」和「假设」中的“假”，依次读什么？","jià、jiǎ",["jiǎ、jià","jià、jià","jiǎ、jiǎ"],"“假期”是休假的日子。“假设”是暂且设想。"],
+    ["先测量木板长度，再决定购买的数量。「测量、数量」中的“量”，依次读什么？","liáng、liàng",["liàng、liáng","liáng、liáng","liàng、liàng"],"表示测定长短、轻重等时读 liáng；表示数目或分量时读 liàng。"],
+    ["旧报纸记载了那艘船运载物资的经过。「记载、运载」中的“载”，依次读什么？","zǎi、zài",["zài、zǎi","zǎi、zǎi","zài、zài"],"“记载”是记录下来，读 zǎi。“运载”是装载并运输，读 zài。"]
+  ]},
+  {name:"词语拼图",rows:[
+    ["由于山路积水，领队决定（　）出发，等水退了再走。","暂缓",["催促","维持","恢复"],"“暂缓”指暂时推迟。“等水退了再走”就是线索。"],
+    ["薄雾还未散去，对岸的灯光时而看得见，时而看不清，显得（　）。","若隐若现",["一览无余","历历在目","灯火通明"],"“若隐若现”形容隐隐约约，看不真切。"],
+    ["我们沿路（　）不同鸟类，并把见到的特征（　）在笔记本上。","观察、记录",["考察、背诵","观看、陈列","观赏、估计"],"“观察”指有目的地察看。“记录”指把资料写下或保存下来。"],
+    ["同学向老师（　）水龙头漏水的问题，老师听后立刻作出（　）。","反映、反应",["反应、反映","反映、反映","反应、反应"],"“反映”在这里是把情况告诉老师。“反应”是听到消息后的回应或行动。"]
+  ]}
+];
+const $ = id => document.getElementById(id);
+const teamNames = ["第一组","第二组","第三组","第四组"];
+const labels = [10,20,30,40];
+let scores=[], tokens=[], team=0, used=new Set(), selection=null;
+
+function paintScene(){
+  const ctx=$("sceneArt").getContext("2d");
+  function piece(points,color,edge="#4c6047"){
+    ctx.save();
+    ctx.shadowColor="#35453270";
+    ctx.shadowBlur=9;
+    ctx.shadowOffsetX=3;
+    ctx.shadowOffsetY=6;
+    ctx.beginPath();
+    points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    ctx.closePath();
+    ctx.fillStyle=color;
+    ctx.fill();
+    ctx.shadowColor="transparent";
+    ctx.strokeStyle=edge;
+    ctx.lineWidth=2;
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.fillStyle="#dbe0bc";
+  ctx.fillRect(0,0,1140,600);
+  ctx.fillStyle="#eccb83";
+  ctx.beginPath();
+  ctx.arc(231,93,40,0,2*Math.PI);
+  ctx.fill();
+  piece([[0,265],[211,131],[316,172],[490,76],[682,185],[868,67],[1140,175],[1140,600],[0,600]],"#aeb68e","#9aa980");
+  piece([[0,287],[120,196],[270,284],[450,157],[638,239],[805,143],[980,236],[1140,131],[1140,600],[0,600]],"#819774","#718360");
+  piece([[0,366],[202,294],[375,354],[577,260],[759,317],[951,214],[1140,284],[1140,600],[0,600]],"#587f66");
+  piece([[0,525],[243,434],[443,469],[638,392],[818,412],[1140,319],[1140,600],[0,600]],"#426a54");
+  ctx.strokeStyle="#efd7a2";
+  ctx.setLineDash([8,12]);
+  ctx.lineWidth=4;
+  ctx.beginPath();
+  ctx.moveTo(0,528);
+  ctx.bezierCurveTo(312,493,482,320,691,297);
+  ctx.bezierCurveTo(922,272,966,184,1109,147);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  for(const [x,y,h] of [[30,280,91],[72,254,72],[111,248,48],[1002,196,58],[1057,230,99],[1098,253,132],[607,223,60],[643,231,82]]){
+    piece([[x,y-h],[x+h*.26,y-h*.53],[x+h*.15,y-h*.54],[x+h*.43,y-h*.16],[x+7,y-h*.17],[x+7,y],[x-7,y],[x-7,y-h*.17],[x-h*.4,y-h*.16],[x-h*.11,y-h*.53],[x-h*.21,y-h*.53]],"#365c45");
+    piece([[x,y-h],[x+2,y-h*.19],[x-h*.37,y-h*.17],[x-h*.11,y-h*.54],[x-h*.21,y-h*.54]],"#739165","#739165");
+  }
+  piece([[726,149],[755,117],[785,150]],"#a44d35","#773f31");
+  piece([[734,150],[776,150],[776,181],[734,181]],"#e9cd8c","#96734a");
+  ctx.fillStyle="#754f39";
+  ctx.fillRect(748,159,12,22);
+  for(let i=0;i<2400;i++){
+    const x=(i*173)%1140, y=(i*541+Math.floor(i/7))%600;
+    ctx.fillStyle=i%3===0?"#30462b18":"#f8ead418";
+    ctx.fillRect(x,y,1+i%3,1);
+  }
+}
+function celebrate(count){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const layer=$("effects");
+  const chips=document.createDocumentFragment();
+  const palette=["#a34b37","#e3ad55","#749663","#34847b","#d8bd86"];
+  for(let i=0;i<count;i++){
+    const chip=document.createElement("i");
+    chip.className="chip";
+    const angle=i/count*Math.PI*2;
+    const radius=55+(i%6)*18;
+    chip.style.setProperty("--x",`${42+i%5*4}%`);
+    chip.style.setProperty("--y",`${24+i%4*6}%`);
+    chip.style.setProperty("--size",`${6+i%6}px`);
+    chip.style.setProperty("--color",palette[i%palette.length]);
+    chip.style.setProperty("--dx",`${Math.cos(angle)*radius}px`);
+    chip.style.setProperty("--dy",`${Math.sin(angle)*radius+38}px`);
+    chip.style.setProperty("--spin",`${i%2?240:-210}deg`);
+    chip.style.setProperty("--delay",`${i%6*16}ms`);
+    chip.addEventListener("animationend",()=>chip.remove(),{once:true});
+    chips.append(chip);
+  }
+  layer.replaceChildren(chips);
+}
+paintScene();
+
+function shuffle(list){
+  const items=[...list];
+  for(let i=items.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [items[i],items[j]]=[items[j],items[i]];
+  }
+  return items;
+}
+
+function scoreboard(){
+  $("sceneLabel").textContent=`已打开 ${used.size} / 12 个字匣`;
+  $("scores").replaceChildren();
+  scores.forEach((score,i)=>{
+    const card=document.createElement("div");
+    card.className="score";
+    if(i===team && used.size<12) card.setAttribute("aria-current","true");
+    const name=document.createElement("span");
+    name.textContent=teamNames[i];
+    const points=document.createElement("strong");
+    points.textContent=score+" 分";
+    const token=document.createElement("small");
+    token.className="token";
+    token.textContent=tokens[i]?"双倍卡可用":"双倍卡已用";
+    name.append(token);
+    card.append(name,points);
+    $("scores").append(card);
+  });
+  $("turn").textContent=used.size===12 ? "全部字匣已打开" :
+    `轮到${teamNames[team]}选题 · 还剩 ${12-used.size} 个字匣`;
+}
+function openPocket(category,row,button){
+  if(used.has(button)) return;
+  selection={row,button,doubled:false,answered:false};
+  const [prompt,answer,distractors,explain]=categories[category].rows[row];
+  $("drawerInfo").textContent=`${teamNames[team]} · ${labels[row]} 分`;
+  $("drawerTitle").textContent=categories[category].name;
+  $("prompt").textContent=prompt;
+  $("answer").textContent=answer;
+  $("explain").textContent=explain;
+  $("double").hidden=!tokens[team];
+  $("double").disabled=false;
+  $("double").textContent="使用双倍卡";
+  $("back").hidden=false;
+  $("options").replaceChildren();
+  for(const [i,choice] of shuffle([answer,...distractors]).entries()){
+    const option=document.createElement("button");
+    option.className="option";
+    option.textContent=`${"ABCD"[i]}　${choice}`;
+    option.addEventListener("click",()=>answerRound(choice,answer,option));
+    option.dataset.choice=choice;
+    $("options").append(option);
+  }
+  $("key").hidden=true;
+  $("key").classList.remove("flash-good","flash-wrong");
+  $("drawer").classList.remove("double-mode");
+  $("effects").replaceChildren();
+  $("before").hidden=false;
+  $("after").hidden=true;
+  $("drawer").showModal();
+}
+function start(){
+  scores=Array(Number($("count").value)).fill(0);
+  tokens=scores.map(()=>true);
+  team=0;
+  used=new Set();
+  selection=null;
+  $("board").replaceChildren();
+  categories.forEach(({name,rows},category)=>{
+    const group=document.createElement("section");
+    const title=document.createElement("h3");
+    title.textContent=name;
+    const pockets=document.createElement("div");
+    pockets.className="pockets";
+    rows.forEach((_,row)=>{
+      const button=document.createElement("button");
+      button.className="pocket";
+      button.textContent=`${labels[row]} 分`;
+      button.setAttribute("aria-label",`${name} ${labels[row]} 分`);
+      button.addEventListener("click",()=>openPocket(category,row,button));
+      pockets.append(button);
+    });
+    group.append(title,pockets);
+    $("board").append(group);
+  });
+  $("setup").hidden=true;
+  $("game").hidden=false;
+  $("scene").hidden=false;
+  $("finish").hidden=true;
+  scoreboard();
+  $("turn").focus();
+}
+function answerRound(choice,answer,selected){
+  if(!selection || selection.answered) return;
+  selection.answered=true;
+  const hit=choice===answer;
+  const points=labels[selection.row]*(selection.doubled?2:1);
+  if(hit) scores[team]+=points;
+  for(const option of $("options").children){
+    option.disabled=true;
+    if(option.dataset.choice===answer) option.classList.add("correct");
+  }
+  if(!hit) selected.classList.add("wrong");
+  $("answer").textContent=hit?`答对了！＋${points} 分`:`正确答案是「${answer}」。本题 0 分。`;
+  $("key").hidden=false;
+  $("key").classList.add(hit?"flash-good":"flash-wrong");
+  if(hit) celebrate(selection.doubled?34:20);
+  $("before").hidden=true;
+  $("after").hidden=false;
+  $("continue").textContent=used.size===11?"查看赛果":"下一组";
+  scoreboard();
+  $("continue").focus();
+}
+function advance(){
+  if(!selection?.answered) return;
+  const {button}=selection;
+  used.add(button);
+  button.disabled=true;
+  button.setAttribute("aria-label",button.getAttribute("aria-label")+"，已打开");
+  const note=document.createElement("small");
+  note.textContent="已打开";
+  button.append(note);
+  selection=null;
+  team=(team+1)%scores.length;
+  $("drawer").close();
+  scoreboard();
+  if(used.size===12){
+    const best=Math.max(...scores);
+    const winners=scores.flatMap((score,i)=>score===best?[teamNames[i]]:[]);
+    $("winner").textContent=winners.length===1?`${winners[0]}获胜`:`${winners.join("、")}并列第一`;
+    $("finalScore").textContent=`最高分 · ${best} 分`;
+    $("scene").hidden=true;
+    $("finish").hidden=false;
+    $("winner").focus();
+  } else $("turn").focus();
+}
+$("start").onclick=start;
+$("double").onclick=()=>{
+  if(!selection || !tokens[team]) return;
+  tokens[team]=false;
+  selection.doubled=true;
+  $("drawer").classList.add("double-mode");
+  celebrate(24);
+  $("drawerInfo").textContent=`${teamNames[team]} · 双倍挑战 ${labels[selection.row]*2} 分`;
+  $("double").textContent="双倍卡已开启";
+  $("double").disabled=true;
+  $("back").hidden=true;
+  scoreboard();
+  $("options").firstElementChild.focus();
+};
+$("drawer").addEventListener("cancel",event=>{
+  if(selection?.answered || selection?.doubled) event.preventDefault();
+  else selection=null;
+});
+$("back").onclick=()=>{selection=null;$("drawer").close();};
+$("continue").onclick=advance;
+$("restart").onclick=()=>{
+  $("game").hidden=true;
+  $("setup").hidden=false;
+  $("count").focus();
+};
+</script>
+</body>
+</html>

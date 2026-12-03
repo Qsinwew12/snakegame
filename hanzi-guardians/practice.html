@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>字里有座山 · 六年级华文识字游戏</title>
+<!--
+Paper spec: a Malaysian hill-country school reading trail, 3 checkpoints.
+Stock: matte cream cards, 2 px cut edges, 3 stacked ridge sheets, quiet printed fibre.
+Palette: light ground #eee8ce, dark ground #c8c69b, pine #284b40, leaf #6f8963,
+mist #a6af86, ink #25382c, rust #a84832, yellow #ead096, card #f8f1db, shadow #7b5937.
+Light: upper left key, roughly 50 degrees, soft amber cast with tight contact shadow.
+Lens: shallow book relief, front-facing text, sharp centre, broad overlapping foreground ridges.
+Format: responsive offline HTML, desktop landscape and phone portrait.
+Ground/layout: printed dotted trail on hill layers, 3 raised signposts, central exercise sheet.
+Motion/life: 750 ms hinge rise with small overshoot, 55 ms stagger, two drifting paper swifts.
+Types: layered ridges, slotted trees, folded lookout, die-cut letter cards. Sound: none.
+Avoid gloss, glow and obscuring text. QA: desktop/phone, wrong choice, review, replay and completion.
+-->
+<style>
+:root{--ink:#25382c;--pine:#284b40;--rust:#a84832;--ground:#eee8ce;--card:#f8f1db;--line:#a69b76;--grain:repeating-linear-gradient(106deg,#48341e08 0 1px,transparent 1px 5px);--shadow:inset 1px 1px #fff5da,1px 2px #a09169,3px 5px 5px #7b593733,10px 15px 27px #7b593728}
+*{box-sizing:border-box}body{margin:0;background:var(--grain),var(--ground);color:var(--ink);font:16px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}button,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #126875;outline-offset:4px}button:disabled{cursor:default}strong{font-weight:850}[hidden]{display:none!important}
+.wrap{width:min(1090px,calc(100% - 40px));margin:auto}.mast{display:flex;justify-content:space-between;align-items:center;padding:20px 0 14px;border-bottom:1px solid #8b805f80;gap:12px}.brand{display:flex;gap:11px;align-items:center;font-weight:750}.seal{display:grid;place-items:center;width:34px;height:34px;background:var(--rust);color:var(--card);box-shadow:2px 3px #793c3658;transform:rotate(-6deg);font-family:"Songti SC",serif;font-size:22px}.mini{font-size:.78rem;letter-spacing:.09em;color:#4e614b}
+.book{margin:28px auto 0;display:grid;grid-template-columns:40% 60%;min-height:580px;border:1px solid #8a805f;border-radius:4px 9px 6px 5px;box-shadow:2px 3px #c1b189,4px 6px #ded1ae,5px 8px #a3946c,12px 19px 34px #704b2933;overflow:hidden}
+.cover{position:relative;isolation:isolate;overflow:hidden;background:var(--grain),#dbe0bc;padding:37px 32px 0;display:flex;flex-direction:column;justify-content:space-between;min-height:355px}.cover-copy{z-index:2}.cover h1{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(2.85rem,6vw,5.2rem);letter-spacing:-.04em;margin:4px 0 8px;line-height:1.05;font-weight:900}.cover h1 span{display:block;color:#9d402d}.cover p{margin:0;color:#354e3c}.cover .mini{font-weight:750}.scenery{position:absolute;inset:auto 0 0;height:57%;min-height:190px;z-index:-1}.sun{position:absolute;top:3%;right:14%;width:65px;aspect-ratio:1;border-radius:50%;background:var(--grain),#eed49a;box-shadow:2px 3px 3px #836a3a42,inset 1px 1px #fff0ba}.ridge{position:absolute;inset:0;filter:drop-shadow(1px 4px 4px #263e2a58)}.ridge:before{content:"";position:absolute;inset:0;background:var(--grain),var(--tone);clip-path:var(--cut)}.far{--tone:#a6af86;--cut:polygon(0 58%,13% 45%,23% 49%,41% 14%,52% 24%,64% 13%,81% 36%,100% 25%,100% 100%,0 100%)}.mid{--tone:#6f8963;--cut:polygon(0 64%,16% 48%,34% 62%,51% 54%,69% 35%,83% 49%,100% 40%,100% 100%,0 100%)}.near{--tone:#365d49;--cut:polygon(0 77%,16% 67%,35% 77%,50% 85%,68% 68%,85% 61%,100% 67%,100% 100%,0 100%)}.path{position:absolute;width:84%;height:33%;bottom:3%;left:5%;border-top:3px dashed #e4d3a2;border-radius:50%;transform:rotate(-8deg);opacity:.65}.house{position:absolute;bottom:31%;right:23%;width:16%;height:18%;background:var(--grain),#ead096;box-shadow:4px 5px #3f573b;transform:rotate(-4deg);transform-origin:bottom;animation:fold .9s both}.house:before{content:"";position:absolute;inset:-46% -18% 75%;background:#a84832;clip-path:polygon(50% 0,100% 100%,0 100%)}.house:after{content:"";position:absolute;width:28%;height:56%;left:36%;bottom:0;background:#62594a;border:2px solid #bb945c}.tree{position:absolute;left:var(--x);bottom:var(--y);width:var(--w);aspect-ratio:1 / 1.7;filter:drop-shadow(2px 3px 2px #213d2d88);transform-origin:bottom;animation:fold .75s both;animation-delay:var(--delay)}.tree:before,.tree:after{content:"";position:absolute;inset:0;background:var(--grain),#214b3b;clip-path:polygon(50% 0,83% 43%,68% 43%,100% 75%,58% 77%,58% 100%,44% 100%,44% 77%,0 75%,31% 43%,17% 43%)}.tree:after{background:#82a075;clip-path:polygon(50% 0,48% 64%,0 75%,31% 43%,17% 43%)}.swift{position:absolute;left:var(--x);top:var(--y);width:19px;height:8px;background:#526a53;clip-path:polygon(0 8%,48% 48%,100% 0,78% 68%,48% 100%,23% 67%);animation:sway 6s ease-in-out infinite alternate}.stations{z-index:2;list-style:none;margin:100px 0 24px;padding:0;display:flex;gap:5px;flex-wrap:wrap}.stations li{font-size:.75rem;background:#e0ddbb;color:#273a2d;border:1px solid #8a9068;padding:2px 8px;box-shadow:1px 2px #3a51448c}.stations li[aria-current="step"]{background:#eed396;border-color:#b48946}
+.page{position:relative;background:linear-gradient(90deg,#83704f30,transparent 4%),var(--grain),var(--card);min-width:0;padding:32px clamp(22px,4vw,48px);display:flex;flex-direction:column}.status{display:flex;justify-content:space-between;gap:12px;color:#4b5944;font-size:.86rem}.meter{display:block;width:100%;height:7px;appearance:none;border:0;margin:13px 0 25px;background:#ded4b3}.meter::-webkit-progress-bar{background:#ded4b3}.meter::-webkit-progress-value{background:#65805e}.meter::-moz-progress-bar{background:#65805e}.screen{flex:1}.screen h2{font-family:"Songti SC",serif;font-size:clamp(1.55rem,3.1vw,2.3rem);line-height:1.35;margin:0 0 10px}.question{font-size:clamp(1.17rem,2.5vw,1.55rem);line-height:1.6;margin:16px 0 20px;font-weight:750;overflow-wrap:anywhere}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.choice{display:flex;align-items:center;gap:10px;text-align:left;min-height:56px;border:1px solid #a69772;border-radius:3px 5px 4px 3px;padding:8px 11px;background:var(--grain),#f1e5c4;box-shadow:var(--shadow);font-size:1rem;transform-origin:bottom;animation:fold .75s both;animation-delay:calc(var(--i)*55ms)}.choice span:first-child{font-size:.72rem;border:1px solid #b2a17b;padding:0 5px;color:#4d523d;align-self:center}.choice span:last-child{flex:1;line-height:1.35}.choice:not(:disabled):hover{background-color:#f4e1ad}.choice.good{background-color:#d3dfb7;border-color:#607448}.choice.bad{background-color:#efd0b6;border-color:#9e523f}.feedback{margin:21px 0 0;padding:10px 13px;border-left:4px solid #677c58;background:#e6e8cc;font-size:.95rem}.feedback.wrong{border-color:#a84832;background:#efdecb}.feedback p{margin:3px 0 0}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.action{min-height:44px;border:1px solid #273f31;border-radius:3px 4px 4px 3px;background:var(--grain),var(--pine);color:#fff4d8;padding:7px 18px;box-shadow:1px 3px #1e372c,3px 5px 8px #7b59374a;font-weight:750}.action:hover{background-color:#376050}.action.secondary{color:var(--ink);background-color:#eae0bd;border-color:#a69970;box-shadow:1px 3px #aa9d77}.result{font-size:1.3rem;color:#8c392b;font-weight:800}.review{max-height:270px;overflow:auto;padding-left:1.65rem}.review li{margin-bottom:12px}.review small{display:block}.footer{padding:17px 0 24px;color:#495542;font-size:.84rem}.footer a{color:#234c46}.footer summary{cursor:pointer}.footer p{margin:5px 0}
+@keyframes fold{0%{transform:perspective(650px) rotateX(-72deg)}32%{transform:perspective(650px) rotateX(8deg)}57%{transform:perspective(650px) rotateX(-3deg)}100%{transform:perspective(650px) rotateX(0)}}@keyframes sway{to{transform:translate(17px,-7px) rotate(6deg)}}@media(max-width:720px){.wrap{width:min(100% - 24px,540px)}.book{margin-top:16px;display:block;min-height:0}.cover{padding:20px 21px 0;min-height:225px}.cover h1{font-size:2.8rem}.cover h1 span{display:inline}.scenery{min-height:138px}.stations{margin:42px 0 13px}.page{padding:24px 19px}.mast{padding-top:12px}.mast>.mini{max-width:46%;text-align:right}.choice{gap:6px;padding:8px}.meter{margin-bottom:18px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="mast wrap"><div class="brand"><span class="seal" aria-hidden="true">字</span>六年级华文</div><div class="mini">KSSR Semakan 2017 · 华小</div></header>
+<main class="book wrap">
+  <aside class="cover" aria-label="字里有座山">
+    <div class="cover-copy"><div class="mini">识字闯关</div><h1>字里<span>有座山</span></h1><p>辨字形，读准音，读懂词句。</p></div>
+    <div class="scenery" aria-hidden="true"><i class="sun"></i><i class="swift" style="--x:68%;--y:9%"></i><i class="swift" style="--x:74%;--y:17%"></i><i class="ridge far"></i><i class="ridge mid"></i><i class="ridge near"></i><i class="path"></i><i class="house"></i><i class="tree" style="--x:11%;--y:25%;--w:12%;--delay:55ms"></i><i class="tree" style="--x:22%;--y:29%;--w:8%;--delay:110ms"></i><i class="tree" style="--x:85%;--y:25%;--w:12%;--delay:165ms"></i><i class="tree" style="--x:78%;--y:29%;--w:8%;--delay:220ms"></i></div>
+    <ol class="stations" aria-label="关卡"><li>字形关</li><li>字音关</li><li>字义关</li></ol>
+  </aside>
+  <section class="page" aria-label="识字练习">
+    <div class="status"><span id="trail">登山路线</span><span id="score">共 24 题</span></div>
+    <progress class="meter" id="progress" max="24" value="0" aria-label="完成题数"></progress>
+    <section class="screen" id="intro">
+      <h2>准备出发</h2>
+      <p>沿着山径完成三关，每关 8 题。读完题目后，选出最合适的答案。</p>
+      <p>每题作答后都有解析。登顶后，可以把答错的题再练一次。</p>
+      <div class="actions"><button class="action" id="start">开始闯关</button></div>
+    </section>
+    <section class="screen" id="play" hidden>
+      <h2 id="chapter" tabindex="-1"></h2>
+      <p class="question" id="question"></p>
+      <div class="choices" id="choices" role="group" aria-labelledby="question"></div>
+      <div id="feedback" class="feedback" role="status" hidden><strong id="verdict"></strong><p id="explanation"></p></div>
+      <div class="actions"><button class="action" id="next" hidden>下一题</button></div>
+    </section>
+    <section class="screen" id="end" hidden>
+      <h2 id="endTitle" tabindex="-1"></h2>
+      <p id="result" class="result"></p>
+      <details id="review"><summary>查看本轮错题</summary><ol class="review" id="reviewList"></ol></details>
+      <div class="actions"><button class="action" id="retry">重练错题</button><button class="action secondary" id="restart">再玩一轮</button></div>
+    </section>
+  </section>
+</main>
+<footer class="footer wrap"><p><a href="./">← 返回汉字山谷</a></p><details><summary>教师参考 · 课程对应</summary><p>以华小六年级 KSSR Semakan 2017 的阅读词义和汉字识记为设计依据，使用自编情境题。字音关考查词语中的读音辨识。游戏分数用于练习反馈。</p><p><a href="https://anyflip.com/zkumo/mysi/basic" target="_blank" rel="noopener">六年级华文 DSKP</a> · <a href="https://sumberpendidikan.com/wp-content/uploads/2015/11/05_DPK-2.0-Bahasa-Cina-SJKC-Tahun-6.pdf#page=6" target="_blank" rel="noopener">六年级华文课程协调文件</a></p></details></footer>
+<script>
+"use strict";
+// Each row has the prompt, correct answer, three distractors, and the explanation.
+const bank = [
+  {title:"字形关｜辨认形近字", items:[
+    ["工作人员沿着河岸巡（　），查看水位是否上升。","逻","锣","萝","箩","“巡逻”的“逻”有走之旁，指来回巡视。"],
+    ["大家屏住呼吸，静静等候小鸟（　）出蛋壳。","孵","浮","俘","蜉","“孵”由“卵”和“孚”组成。“孵出”指幼鸟发育后破壳而出。"],
+    ["队员合力把木筏推离河（　），再沿河前进。","滩","摊","瘫","难","“滩”有三点水，河滩是河边较平坦的地方。"],
+    ["学校呼（　）同学们自带水壶，减少使用一次性杯子。","吁","于","宇","芋","“吁”有口字旁。“呼吁”指向大家提出请求或号召。"],
+    ["外婆把洗好的衣服（　）在院子里。","晾","凉","谅","掠","“晾”有日字旁。“晾衣服”是把衣服挂起来使它变干。"],
+    ["选手们精神抖（　），准备参加接力赛。","擞","数","搂","楼","“擞”有提手旁。“精神抖擞”形容精神振奋。"],
+    ["为了减少浪费，大家提议（　）修旧水龙头。","检","捡","俭","险","“检”有木字旁。“检修”指检查并修理。"],
+    ["笔直的山路尽头，有一座简（　）的凉亭。","陋","漏","搂","楼","“陋”是左耳旁。“简陋”形容设备或条件简单粗陋。"]
+  ]},
+  {title:"字音关｜在词句里辨读音", items:[
+    ["洪水过后，队员背着物资翻山越岭。“背着”的“背”读什么？","bēi","bèi","pēi","péi","“背”表示用背驮东西时读 bēi。“背面”的“背”读 bèi。"],
+    ["我们沿着曲折的山路缓缓前行。“曲折”的“曲”读什么？","qū","qǔ","qú","qù","“曲”表示弯曲时读 qū。“歌曲”的“曲”读 qǔ。"],
+    ["朝霞给远处的山头染上了红色。“朝霞”的“朝”读什么？","zhāo","cháo","zāo","zhào","“朝霞”指早晨的云霞，这里的“朝”读 zhāo。“朝向”的“朝”读 cháo。"],
+    ["这块木牌记录着山径的由来。“记录”的“录”读什么？","lù","lǜ","lú","nù","“录”读 lù。“记录”是把事情写下来或用其他方式保存下来。"],
+    ["比赛延期了，通知明天才会公布。“延期”的“延”读什么？","yán","yàn","yǎn","yān","“延”读 yán。“延期”指推迟原定的时间。"],
+    ["山谷里回荡着清脆的歌声。“清脆”的“脆”读什么？","cuì","chuì","cuǐ","cuí","“脆”读 cuì。“清脆”形容声音清亮悦耳。"],
+    ["队员们在旅馆住了一宿，第二天继续赶路。“一宿”的“宿”读什么？","xiǔ","sù","xiù","xiū","“宿”用来数夜晚时读 xiǔ。“宿舍”的“宿”读 sù。"],
+    ["我们把沿路拍到的照片制成展览资料。“制成”的“制”读什么？","zhì","zì","zhí","zhī","“制”读 zhì。“制成”指经过加工或制作，使材料成为某种成品。"]
+  ]},
+  {title:"字义关｜联系上下文选词", items:[
+    ["连日降雨，山路湿滑。领队决定（　）登山，等天气好转再出发。","暂缓","恢复","催促","维持","“暂缓”指暂时推迟。等天气好转才出发，说明活动先延后。"],
+    ["清晨薄雾还没散去，远处的山峰（　）。","若隐若现","一览无余","历历在目","人山人海","“若隐若现”形容隐隐约约，有时看得见，有时看不清。"],
+    ["我们在分岔口犹豫了片刻，才决定走右边。“犹豫”在句中是什么意思？","拿不定主意","暗中观察","非常害怕","急忙转身","“犹豫”指迟疑不决。句中的队员一时无法决定走哪一条路。"],
+    ["桥面还有积水，老师提醒大家脚步要（　），以免滑倒。","稳当","轻率","匆忙","凌乱","“稳当”指平稳、妥当。与后面的“以免滑倒”相照应。"],
+    ["溪水清澈见底，连水底的小石子都看得清楚。“清澈”在句中是什么意思？","清净透明","寒冷刺骨","水流湍急","水量充足","“清澈”形容液体清净透明。“看得见小石子”是判断的线索。"],
+    ["这条旧路荒废多年，最近才重新开放。“荒废”在句中是什么意思？","长期闲置，缺乏管理","路面过于狭窄","故意绕远路","正在加紧修建","“荒废”在这里指道路长期闲置，没有得到维护。"],
+    ["地图上的标记很模糊。为了确认位置，我们把地图和路牌仔细（　）。","比对","背诵","陈列","描绘","“比对”是把两项资料放在一起比较、核对。"],
+    ["一听说观景台能看见云海，同学们便（　）地整理装备，想马上出发。","迫不及待","漫不经心","无动于衷","不慌不忙","“迫不及待”指急切得不能再等。“想马上出发”是句中的线索。"]
+  ]}
+];
+const all = bank.flatMap(({items}, stage) => items.map(([prompt, answer, ...rest]) => ({
+  stage, prompt, answer, options:[answer,...rest.slice(0,3)], explanation:rest[3]
+})));
+const $ = id => document.getElementById(id);
+const stations = [...document.querySelectorAll(".stations li")];
+let deck = [], misses = [], index = 0, correct = 0, answered = false, reviewMode = false;
+
+function shuffle(items) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i],result[j]] = [result[j],result[i]];
+  }
+  return result;
+}
+function show(screen) {
+  for (const id of ["intro","play","end"]) $(id).hidden = id !== screen;
+}
+function progress(done) {
+  $("progress").max = deck.length;
+  $("progress").value = done;
+  $("score").textContent = `答对 ${correct} 题`;
+}
+function begin(items, retrying) {
+  if (!items.length) return;
+  deck = bank.flatMap((_, stage) => shuffle(items.filter(item => item.stage === stage)));
+  misses = [];
+  index = 0;
+  correct = 0;
+  reviewMode = retrying;
+  show("play");
+  render();
+}
+function render() {
+  const q = deck[index];
+  answered = false;
+  progress(index);
+  $("trail").textContent = `${reviewMode ? "错题补练 · " : ""}第 ${index+1} / ${deck.length} 题`;
+  for (const [i, station] of stations.entries()) {
+    if (i === q.stage) station.setAttribute("aria-current","step");
+    else station.removeAttribute("aria-current");
+  }
+  $("chapter").textContent = bank[q.stage].title;
+  $("question").textContent = q.prompt;
+  $("feedback").hidden = true;
+  $("next").hidden = true;
+  $("choices").replaceChildren();
+  for (const [i, option] of shuffle(q.options).entries()) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choice";
+    button.style.setProperty("--i",i);
+    const marker = document.createElement("span");
+    marker.textContent = "ABCD"[i];
+    const label = document.createElement("span");
+    label.textContent = option;
+    button.append(marker,label);
+    button.addEventListener("click",() => choose(option,button,q));
+    $("choices").append(button);
+  }
+  $("chapter").focus({preventScroll:true});
+}
+function choose(option, selected, q) {
+  if (answered) return;
+  answered = true;
+  const hit = option === q.answer;
+  if (hit) correct++;
+  else misses.push({q,option});
+  for (const button of $("choices").children) {
+    button.disabled = true;
+    if (button.lastChild.textContent === q.answer) button.classList.add("good");
+  }
+  if (!hit) selected.classList.add("bad");
+  progress(index+1);
+  $("feedback").classList.toggle("wrong",!hit);
+  $("verdict").textContent = hit ? "答对了" : `正确答案是「${q.answer}」`;
+  $("explanation").textContent = q.explanation;
+  $("feedback").hidden = false;
+  $("next").textContent = index+1 === deck.length ? "查看成绩" :
+    deck[index+1].stage !== q.stage ? "进入下一关" : "下一题";
+  $("next").hidden = false;
+  $("next").focus();
+}
+function finish() {
+  $("trail").textContent = reviewMode ? "补练结束" : "闯关结束";
+  stations.forEach(station => station.removeAttribute("aria-current"));
+  $("endTitle").textContent = reviewMode ? "完成错题补练" : "登顶成功";
+  $("result").textContent = `本轮答对 ${correct} / ${deck.length} 题`;
+  $("review").hidden = misses.length === 0;
+  $("review").open = false;
+  $("retry").hidden = misses.length === 0;
+  $("reviewList").replaceChildren();
+  for (const {q, option} of misses) {
+    const row = document.createElement("li");
+    const detail = document.createElement("small");
+    row.textContent = q.prompt;
+    detail.textContent = `你选了「${option}」。正确答案是「${q.answer}」。${q.explanation}`;
+    row.append(detail);
+    $("reviewList").append(row);
+  }
+  show("end");
+  $("endTitle").focus({preventScroll:true});
+}
+$("start").addEventListener("click",() => begin(all,false));
+$("restart").addEventListener("click",() => begin(all,false));
+$("retry").addEventListener("click",() => begin(misses.map(({q})=>q),true));
+$("next").addEventListener("click",() => {
+  if (!answered) return;
+  index++;
+  if (index < deck.length) render();
+  else finish();
+});
+</script>
+</body>
+</html>
