@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>字灵救援 · 汉字山谷</title>
+<style>
+:root{--cream:#fff0c9;--dark:#173c35;--ink:#213b32;--grain:repeating-linear-gradient(107deg,#261e140c 0 1px,transparent 1px 6px)}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;color:var(--cream);background:var(--grain),radial-gradient(ellipse at top right,#46695c,#183a33 68%);font:16px/1.55 "PingFang SC","Microsoft YaHei",sans-serif}main{width:min(1000px,calc(100% - 28px));margin:19px auto 30px}a{color:#f8d99a}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #de8f3c;outline-offset:3px}header{display:flex;gap:12px;align-items:end;justify-content:space-between;border-bottom:1px solid #d9b77978;padding-bottom:10px}h1,h2{font-family:"Songti SC",serif;margin:0}h1{font-size:clamp(2.55rem,7vw,4.2rem);line-height:1.03}header p{font-size:.78rem;margin:0 0 4px;color:#f0cf90}.layout{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;margin-top:15px;align-items:start}.map-frame{position:relative;padding:13px;background:var(--grain),#b1b494;border:1px solid #d8b27b;box-shadow:3px 5px #705a3e,8px 14px 18px #122f2a;overflow:hidden;border-radius:4px}.map-frame[data-zone="1"]{background-color:#91aea5}.map-frame[data-zone="2"]{background-color:#bf997d}.map{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.cell{position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:1;border:1px solid #79917699;border-radius:3px;background:var(--grain),#dee3b9;color:#293f34;padding:0;min-width:0}.cell:enabled:hover{background-color:#f9e2a7}.cell:disabled{cursor:default}.cell.wall{background:var(--grain),#638369;border-color:#4c6a52}.cell.wall:before{content:"";position:absolute;inset:11% 12% 7%;background:var(--grain),#315e49;clip-path:polygon(51% 0,81% 40%,67% 40%,99% 72%,58% 77%,58% 100%,42% 100%,42% 77%,2% 73%,31% 40%,18% 40%);filter:drop-shadow(2px 3px #314935)}.cell.visited{box-shadow:inset 0 -4px #a8b083}.cell.near:not(.wall){outline:1px solid #a18a57}.cell .icon{width:66%;aspect-ratio:1;display:grid;place-items:center;font-weight:900;background:var(--grain),#ecd28d;color:#624220;border:1px solid #8d6945;box-shadow:2px 3px #62684966;font-family:"Songti SC",serif}.cell .note{rotate:-8deg}.cell .shield{background-color:#b7d2be;color:#1e544e}.cell .gate{background-color:#c47a66;color:#361f19}.cell .gate.open{background-color:#d3b367;color:#362b1d}.cell .player{position:absolute;z-index:3;inset:2%;border-radius:45% 45% 23% 23%;background:#fff1d5 url("teacher-guardian.jpg") 100% 0/200% 200% no-repeat;border:2px solid #946537;box-shadow:2px 3px #26463b88;animation:pop .25s both}.cell .guard{position:absolute;z-index:2;inset:11%;display:grid;place-items:center;color:#ffe5ab;background:var(--grain),#9d5346;clip-path:polygon(0 8%,28% 23%,54% 4%,79% 25%,100% 7%,90% 72%,62% 100%,35% 100%,8% 73%);font-weight:900}.sheet{background:var(--grain),#f5e8c6;color:var(--ink);padding:16px clamp(13px,3vw,24px);border:1px solid #bda26b;box-shadow:2px 5px #ab8c57,8px 14px 18px #112e28;border-radius:4px}.sheet p{margin:8px 0}.stage{font-weight:850;color:#715034;font-size:.84rem}.status{display:flex;gap:10px;justify-content:space-between;font-weight:750;padding-top:7px}.bag{min-height:45px;padding:6px 9px;background:#e5d9ae;border-left:3px solid #71875c}.pad{display:grid;grid-template-columns:repeat(3,46px);gap:4px;margin:10px auto 4px;justify-content:center}.pad button,.action,.answer{min-height:44px;color:var(--ink);background:var(--grain),#eddaa7;border:1px solid #a58d59;box-shadow:1px 3px #9f875c;border-radius:3px;font-weight:800}.pad button:disabled{opacity:.55;cursor:default}.pad button:first-child{grid-column:2}.pad button:nth-child(2){grid-column:1}.action{background-color:#285647;color:#fff2cc;border-color:#184236;padding:7px 14px;box-shadow:1px 3px #173c31}.stats{margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.stage-chip{border:1px solid #b39362;background:#e8d09a;padding:1px 7px;color:#634327;font-weight:750;font-size:.81rem}.stage-chip.done{background:#cbd6aa;color:#304c37}.legend{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap;font-size:.74rem;color:#233d32}.legend b{background:#e8dfb8;padding:0 5px;font-weight:750}.status-line{min-height:48px}.modal{width:min(570px,calc(100% - 22px));border:1px solid #a88659;border-radius:4px;padding:20px;background:var(--grain),#f8ebc7;color:var(--ink);box-shadow:3px 5px #b59665,9px 15px 24px #292f27;animation:pop .35s both}.modal::backdrop{background:#1a3229bb}.modal h2{font-size:1.9rem}.modal p{margin:8px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}.answer{text-align:left;padding:5px 9px}.answer.correct{background:#c7d5a6}.answer.incorrect{background:#edc6ad}.answer:disabled{cursor:default}.hint{background:#e6debb;padding:6px 9px;border-left:3px solid #748760}.rain{pointer-events:none;position:absolute;z-index:4;inset:0;overflow:hidden}.spark{position:absolute;top:47%;left:50%;width:var(--size);height:7px;background:var(--color);animation:burst .82s both}.success{font-weight:850;color:#285b45}
+@keyframes pop{from{transform:perspective(340px) rotateX(-49deg);transform-origin:bottom}to{transform:none}}@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(250deg);opacity:0}}
+@media(max-width:730px){.layout{grid-template-columns:1fr}.map-frame{padding:8px}.map{gap:2px}.sheet{padding-top:12px}header{align-items:center}.pad{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.spark{display:none}}
+</style>
+<main>
+<header><div><p>六年级华文 · 纸雕迷宫</p><h1>字灵救援</h1></div><a href="./">返回汉字山谷</a></header>
+<div class="layout">
+<section class="map-frame" id="frame" aria-label="纸雕地图">
+  <div class="map" id="map" aria-label="地图格子"></div>
+  <div class="legend"><b>笺 线索</b><b>盾 挡一次巡逻</b><b>怪 每步移动</b><b>锁 救援门</b></div>
+  <div class="rain" id="rain" aria-hidden="true"></div>
+</section>
+<section class="sheet" aria-label="救援进度">
+  <p class="stage" id="stage"></p>
+  <h2>找到线索，救出字灵</h2>
+  <p>用方向键、下方按钮，或点相邻格移动。拿到「笺」后走到「锁」，答对四选一就能救出字灵。</p>
+  <div class="status"><span id="steps">步数 0</span><span id="shield">纸盾 0</span></div>
+  <div class="pad" aria-label="移动方向">
+    <button type="button" data-dir="up" aria-label="向上">↑</button>
+    <button type="button" data-dir="left" aria-label="向左">←</button>
+    <button type="button" data-dir="down" aria-label="向下">↓</button>
+    <button type="button" data-dir="right" aria-label="向右">→</button>
+  </div>
+  <p class="status-line" id="status" role="status"></p>
+  <div class="bag" id="clue" aria-label="线索簿">线索簿 · 还没有找到线索。</div>
+  <div class="stats" id="rescued" aria-label="已救出的字灵"></div>
+  <div class="stats"><button class="action" id="advance" hidden>下一关</button></div>
+</section>
+</div>
+</main>
+<dialog class="modal" id="gateDialog" aria-labelledby="gateTitle">
+  <h2 id="gateTitle">救援门 · 四选一</h2>
+  <p id="question"></p>
+  <p class="hint" id="doorClue"></p>
+  <div class="options" id="options" role="group" aria-labelledby="question"></div>
+  <p id="result" role="status"></p>
+  <button class="action" id="close">先回地图</button>
+</dialog>
+<script>
+"use strict";
+const levels=[
+  {name:"竹径 · 字形", spirit:"眺", map:["..#..G.","..#.#..",".C...S.","..#..#.",".....#.","##.#...","P......"], patrol:[[4,1],[4,2],[4,3],[4,4]], prompt:"站在观景台上，我们向远处（　）望。", answer:"眺", choices:["跳","桃","挑"], clue:"这个动作是用眼睛看的，留意表示器官的偏旁。", reason:"「眺」有目字旁。「眺望」指从高处或远处望。"},
+  {name:"溪桥 · 字音", spirit:"折", map:["..#...G",".C..#..","..#....","....##.","##..S..","...##..","P......"], patrol:[[3,0],[3,1],[3,2],[3,3],[2,3],[1,3]], prompt:"队员折断细树枝后，又折回营地。「折断、折回」中的「折」依次怎么读？", answer:"zhé、zhé", choices:["shé、zhé","zhē、shé","zhé、zhē"], clue:"「折断」在这里是把东西弄断；「折回」是掉转方向回来。", reason:"「折断」和「折回」的「折」都读 zhé。「树枝折了」也可以读 shé。"},
+  {name:"雾峰 · 字义", spirit:"迂", map:[".G...#.",".#.#...",".C....#","...#...","##...S.","...###.","......P"], patrol:[[3,0],[3,1],[3,2],[3,3],[4,3],[5,3]], prompt:"前方小桥正在维修，大家决定迂回前往观景台。「迂回」在这里是什么意思？", answer:"绕道前往", choices:["加快脚步","沿原路返回","停在原地等待"], clue:"小桥走不了，但观景台还是目的地。想一想怎样才能继续走。", reason:"「迂回」在这里指绕道前往。大家改变的是路线，目的地仍是观景台。"}
+];
+for(const level of levels) level.patrol.push(...level.patrol.slice(1,-1).reverse());
+const $=id=>document.getElementById(id);
+const directions={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+const arrows={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"};
+let phase=0, position, start, guardTurn, collected, shield, steps, solved, trail, waiting;
+const map=$("map");
+const cells=Array.from({length:49},(_,i)=>{
+  const button=document.createElement("button");
+  button.type="button";button.className="cell";
+  button.addEventListener("click",()=>moveTo(i%7,Math.floor(i/7)));
+  map.append(button);
+  return button;
+});
+const pad=[...document.querySelectorAll("[data-dir]")];
+
+function tile(x,y){return levels[phase].map[y]?.[x];}
+function eligible(x,y){
+  const t=tile(x,y);
+  return !solved && !waiting && t && t!=="#" && Math.abs(position[0]-x)+Math.abs(position[1]-y)===1;
+}
+function part(cell,klass,text){
+  const span=document.createElement("span");
+  span.className=klass;span.textContent=text;span.setAttribute("aria-hidden","true");
+  cell.append(span);
+}
+function paint(){
+  const level=levels[phase], [gx,gy]=level.patrol[guardTurn];
+  cells.forEach((cell,i)=>{
+    const x=i%7,y=Math.floor(i/7), t=tile(x,y);
+    cell.replaceChildren();
+    cell.className="cell";
+    cell.classList.toggle("wall",t==="#");
+    cell.classList.toggle("visited",trail.has(i));
+    cell.disabled=!eligible(x,y);
+    cell.classList.toggle("near",!cell.disabled);
+    let description=t==="#"?"树林":"路径";
+    if(t==="C"&&!collected.note){part(cell,"icon note","笺");description="线索";}
+    if(t==="S"&&!collected.shield){part(cell,"icon shield","盾");description="纸盾";}
+    if(t==="G"){part(cell,solved?"icon gate open":"icon gate",solved?level.spirit:"锁");description=solved?"获救字灵":"救援门";}
+    if(x===gx&&y===gy){part(cell,"guard","怪");description+="，巡逻纸怪";}
+    if(x===position[0]&&y===position[1]){part(cell,"player","");description+="，你在这里";}
+    cell.setAttribute("aria-label",`第 ${y+1} 行第 ${x+1} 列，${description}`);
+  });
+  pad.forEach(button=>{
+    const [dx,dy]=directions[button.dataset.dir];
+    button.disabled=!eligible(position[0]+dx,position[1]+dy);
+  });
+  $("steps").textContent=`步数 ${steps}`;
+  $("shield").textContent=`纸盾 ${shield}`;
+}
+function setup(index){
+  phase=index;
+  const level=levels[index];
+  const row=level.map.findIndex(line=>line.includes("P"));
+  start=[level.map[row].indexOf("P"),row]; position=[...start];
+  guardTurn=0; collected={note:false,shield:false}; shield=0; solved=false; waiting=false;
+  if(index===0)steps=0;
+  trail=new Set([row*7+start[0]]);
+  $("frame").dataset.zone=phase;
+  $("stage").textContent=`第 ${phase+1} / ${levels.length} 站 · ${level.name}`;
+  $("status").textContent="你每走一步，纸怪就换位置。找到线索，再去开门。";
+  $("clue").textContent="线索簿 · 还没有找到线索。";
+  $("advance").hidden=true;
+  $("rescued").replaceChildren();
+  levels.forEach((item,i)=>{
+    const chip=document.createElement("span");
+    chip.className=i<phase?"stage-chip done":"stage-chip";
+    chip.textContent=i<phase?`已救出「${item.spirit}」`:`第 ${i+1} 站`;
+    $("rescued").append(chip);
+  });
+  paint();
+}
+function moveTo(x,y){
+  if(!eligible(x,y))return;
+  const level=levels[phase], [oldX,oldY]=level.patrol[guardTurn];
+  position=[x,y];steps++;trail.add(y*7+x);
+  guardTurn=(guardTurn+1)%level.patrol.length;
+  const [gx,gy]=level.patrol[guardTurn];
+  const caught=(x===gx&&y===gy)||(x===oldX&&y===oldY);
+  let info="纸怪换了位置。";
+  if(caught&&shield===0){
+    position=[...start];
+    info="被纸怪截住，回到起点。已找到的线索还在。";
+  }else{
+    if(caught){shield--;info="纸盾挡住了纸怪！";}
+    if(tile(x,y)==="C"&&!collected.note){
+      collected.note=true;
+      $("clue").textContent=`线索簿 · ${level.clue}`;
+      info="找到了线索！现在可以去开救援门。";
+    }
+    if(tile(x,y)==="S"&&!collected.shield){
+      collected.shield=true;shield++;
+      info="拿到一面纸盾，可以挡住一次巡逻。";
+    }
+    if(tile(x,y)==="G"){
+      if(collected.note){openGate();info="到达救援门。选出正确答案。";}
+      else info="这扇门需要线索。先去找标着「笺」的格子。";
+    }
+  }
+  $("status").textContent=info;
+  paint();
+}
+function move(direction){
+  const [dx,dy]=directions[direction];
+  moveTo(position[0]+dx,position[1]+dy);
+}
+function shuffle(list){
+  for(let i=list.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [list[i],list[j]]=[list[j],list[i]];
+  }
+  return list;
+}
+function openGate(){
+  const level=levels[phase];
+  waiting=true;
+  $("question").textContent=level.prompt;
+  $("doorClue").textContent=level.clue;
+  $("result").textContent="";
+  $("close").textContent="先回地图";
+  $("options").replaceChildren();
+  shuffle([level.answer,...level.choices]).forEach((value,i)=>{
+    const button=document.createElement("button");
+    button.type="button";button.className="answer";
+    button.textContent=`${"ABCD"[i]}　${value}`;
+    button.addEventListener("click",()=>{
+      if(value!==level.answer){
+        button.disabled=true;button.classList.add("incorrect");
+        $("result").textContent="门还没打开。看看线索，再试一个选项。";
+        const next=[...$("options").children].find(option=>!option.disabled);
+        next?.focus();
+        return;
+      }
+      button.classList.add("correct");
+      for(const option of $("options").children)option.disabled=true;
+      solved=true;
+      $("result").textContent=`救出「${level.spirit}」！${level.reason}`;
+      $("close").textContent="带字灵离开";
+      $("close").focus();
+    });
+    $("options").append(button);
+  });
+  $("gateDialog").showModal();
+}
+function celebrate(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  $("rain").replaceChildren();
+  for(let i=0;i<20;i++){
+    const spark=document.createElement("i");
+    const angle=i/20*Math.PI*2;
+    spark.className="spark";
+    spark.style.setProperty("--x",Math.cos(angle)*(90+i%4*13)+"px");
+    spark.style.setProperty("--y",Math.sin(angle)*(93+i%3*17)+"px");
+    spark.style.setProperty("--size",7+i%6+"px");
+    spark.style.setProperty("--color",["#f6cb6e","#a95547","#f0e3a6","#8cb3a1"][i%4]);
+    $("rain").append(spark);
+    setTimeout(()=>spark.remove(),900);
+  }
+}
+$("close").onclick=()=>$("gateDialog").close();
+$("gateDialog").addEventListener("close",()=>{
+  waiting=false;
+  if(solved){
+    celebrate();
+    const final=phase===levels.length-1;
+    $("status").textContent=final?`救援成功！三个字灵都脱困了，共走 ${steps} 步。`:`「${levels[phase].spirit}」获救，下一站还有字灵等着你。`;
+    $("status").classList.add("success");
+    const chip=$("rescued").children[phase];
+    chip.textContent=`已救出「${levels[phase].spirit}」`;
+    chip.classList.add("done");
+    $("advance").textContent=final?"再挑战一次":"前往下一站";
+    $("advance").hidden=false;
+    $("advance").focus();
+  }else{
+    $("status").textContent="离开门口后，可以走回来再答。";
+    requestAnimationFrame(()=>map.querySelector("button:enabled")?.focus());
+  }
+  paint();
+});
+$("advance").onclick=()=>{
+  $("status").classList.remove("success");
+  setup((phase+1)%levels.length);
+  map.querySelector("button:enabled")?.focus();
+};
+for(const button of pad)button.onclick=()=>move(button.dataset.dir);
+document.addEventListener("keydown",event=>{
+  if(!(event.key in arrows)||waiting||solved)return;
+  event.preventDefault();move(arrows[event.key]);
+});
+setup(0);
+</script>
+</html>
